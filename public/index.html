@@ -113,13 +113,17 @@ p{margin:0}
 .sk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* 召部: four people, the lone figure of the key visual in each frame */
-.chiefs{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.chief__pic{position:relative;aspect-ratio:4/5;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.chief__fig{width:22%;fill:var(--ink);opacity:.82}
-.chief__role{margin:18px 0 0;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
-.chief__name{margin:4px 0 0;font-size:clamp(26px,2.4vw,34px);font-weight:900;line-height:1.2}
-.chief__name.is-pending{color:var(--muted);font-weight:700}
-.chief__line{margin:8px 0 0;font-size:17px}
+.chiefs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.6vw,36px);max-width:1080px}
+.chief__pic,.head-card__pic{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.chief__fig,.head-card__fig{width:20%;fill:var(--ink);opacity:.82}
+.chief__role{margin:14px 0 0;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+.chief__name{margin:2px 0 0;font-size:clamp(17px,2.2vw,32px);font-weight:900;line-height:1.25}
+.chief__line{margin:6px 0 0;font-size:clamp(13px,1.2vw,17px);line-height:1.6}
+/* department heads: photograph and a short self-introduction before the department's photographs */
+.heads{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.head-card__name{margin:8px 0 0;font-size:16px;font-weight:900;line-height:1.3}
+.head-card__intro{margin:2px 0 0;font-size:13.5px;line-height:1.55}
+.is-pending{color:var(--muted)}
 /* layer 3: departments */
 .index{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:26px;font-size:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
 .index > span{margin-right:12px;font-weight:700}
@@ -130,7 +134,7 @@ p{margin:0}
 .dept:nth-child(odd){border-right:1px solid var(--ink);padding-left:0}
 .dept:nth-child(even){padding-right:0}
 .dept h3{font-size:clamp(32px,3.4vw,48px)}
-.dept__heads{margin-top:6px;color:var(--muted);font-size:15px}
+.dept__heads{margin-top:18px;font-size:13px;letter-spacing:.2em;font-weight:900;border-bottom:1px solid var(--ink);padding-bottom:4px}
 .dept__line{margin-top:16px;font-size:19px;line-height:1.7}
 .dept .deck{margin-top:22px}
 .dept__cols{display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:22px;font-size:15.5px}
@@ -208,7 +212,10 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   body{padding-bottom:76px}
   .mast{grid-template-columns:1fr}.mast__side,.mast__side:last-child{text-align:center}.mast__side:first-child{order:2}
   .front{grid-template-columns:1fr}
-  .chiefs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chief__role{margin-top:8px;font-size:11px;letter-spacing:.1em}
+  .heads{gap:14px}
+  .head-card__name{font-size:14px}
+  .head-card__intro{font-size:12px}
   .front__lead{border-right:0;padding-right:0;border-bottom:1px solid var(--ink);padding-bottom:32px}
   .depts{grid-template-columns:1fr}
   .dept,.dept:nth-child(odd),.dept:nth-child(even){border-right:0;padding-left:0;padding-right:0}
@@ -298,7 +305,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
         <li class="chief">
           <div class="chief__pic" data-sk="box"><svg class="chief__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div>
           <p class="chief__role">舞台總監</p>
-          <p class="chief__name is-pending">待公布</p>
+          <p class="chief__name">許藝勳</p>
           <p class="chief__line">演出當天調度整個舞台。</p>
         </li>
     </ul>
@@ -306,12 +313,13 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 
   <section class="sheet" data-layer="3" data-name="部門" id="teams" aria-labelledby="teams-h">
     <div class="head"><div class="row"><b>部門</b></div>
-      <h2 id="teams-h">四個部門。</h2></div>
-    <nav class="index" aria-label="跳到部門"><span>跳到</span><a href="#d-stage">場務部</a><a href="#d-art">美宣部</a><a href="#d-film">影像部</a><a href="#d-plan">企劃部</a></nav>
+      <h2 id="teams-h">部門介紹</h2></div>
+    <nav class="index" aria-label="跳到部門"><a href="#d-stage">場務部</a><a href="#d-art">美宣部</a><a href="#d-film">影像部</a><a href="#d-plan">企劃部</a></nav>
     <div class="depts">
       <article class="dept" id="d-stage">
         <h3>場務部</h3>
-        <p class="dept__heads">部長 劉品辰、陳奎佑、張嘉晏</p>
+        <p class="dept__heads">部長</p>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">劉品辰</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳奎佑</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">張嘉晏</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
         <p class="dept__line">之夜當天從搬器材、播舞台視覺到門控，現場的事都是場務在跑。</p>
         <div class="deck" data-deck><img class="deck__img" src="assets/img/photo-d12.webp" srcset="assets/img/photo-d12-500.webp 500w, assets/img/photo-d12-960.webp 960w, assets/img/photo-d12.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="場務部在拱廊下一起握拳合照" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img deck__img--tall" src="assets/img/photo-r7.webp" srcset="assets/img/photo-r7-500.webp 500w, assets/img/photo-r7-960.webp 960w, assets/img/photo-r7.webp 853w" sizes="(max-width: 639px) 100vw, 50vw" alt="三位場務坐在後台樓梯下比 YA" loading="lazy" decoding="async" width="853" height="1280"><div class="deck__dots"><button type="button" class="deck__dot" aria-label="第 1 張，共 2 張" aria-current="true"><span></span></button><button type="button" class="deck__dot" aria-label="第 2 張，共 2 張"><span></span></button></div></div>
         <div class="dept__cols">
@@ -321,7 +329,8 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       </article>
       <article class="dept" id="d-art">
         <h3>美宣部</h3>
-        <p class="dept__heads">部長 陳品璇、王芷嫻、吳妍箴</p>
+        <p class="dept__heads">部長</p>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳品璇</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">王芷嫻</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">吳妍箴</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
         <p class="dept__line">最最最重要的是：整場之夜的舞台視覺和簡報，都由你們設計。</p>
         <div class="deck" data-deck><img class="deck__img" src="assets/img/photo-d14.webp" srcset="assets/img/photo-d14-500.webp 500w, assets/img/photo-d14-960.webp 960w, assets/img/photo-d14.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="美宣部在紅磚牆前比 YA 合照" loading="lazy" decoding="async" width="1280" height="853"></div>
         <div class="dept__cols">
@@ -331,7 +340,8 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       </article>
       <article class="dept" id="d-film">
         <h3>影像部</h3>
-        <p class="dept__heads">部長 魏瑞萱、陳芝新</p>
+        <p class="dept__heads">部長</p>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">魏瑞萱</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳芝新</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
         <p class="dept__line">在高 ISO、低曝光、舞台燈隨時直噴感光元件的環境裡，幫大家出片。</p>
         <div class="deck" data-deck><img class="deck__img" src="assets/img/photo-d15.webp" srcset="assets/img/photo-d15-500.webp 500w, assets/img/photo-d15-960.webp 960w, assets/img/photo-d15.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="影像部同學拿相機，替一排戴墨鏡的同學拍照" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img" src="assets/img/photo-d16.webp" srcset="assets/img/photo-d16-500.webp 500w, assets/img/photo-d16-960.webp 960w, assets/img/photo-d16.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="影像部在紅磚牆前合照" loading="lazy" decoding="async" width="1280" height="853"><div class="deck__dots"><button type="button" class="deck__dot" aria-label="第 1 張，共 2 張" aria-current="true"><span></span></button><button type="button" class="deck__dot" aria-label="第 2 張，共 2 張"><span></span></button></div></div>
         <div class="dept__cols">
@@ -341,7 +351,8 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       </article>
       <article class="dept" id="d-plan">
         <h3>企劃部</h3>
-        <p class="dept__heads">部長 陳冠霖、嚴佩榆、陳義臻、王品心</p>
+        <p class="dept__heads">部長</p>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳冠霖</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">嚴佩榆</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳義臻</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">王品心</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
         <p class="dept__line">平常就是班上的開心果、不怕上台？還是超級 Brain rot，最新的 Reels 梗都知道？宣傳片和串劇等你來寫。</p>
         <div class="deck" data-deck><img class="deck__img" src="assets/img/photo-d17.webp" srcset="assets/img/photo-d17-500.webp 500w, assets/img/photo-d17-960.webp 960w, assets/img/photo-d17.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="串劇演員在舞台上拿球棒、丟排球" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img" src="assets/img/photo-d18.webp" srcset="assets/img/photo-d18-500.webp 500w, assets/img/photo-d18-960.webp 960w, assets/img/photo-d18.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="串劇演員舉著「投資一定有風險」的牌子" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img" src="assets/img/photo-d19.webp" srcset="assets/img/photo-d19-500.webp 500w, assets/img/photo-d19-960.webp 960w, assets/img/photo-d19.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="兩位穿高中制服的演員在藍光下對戲" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img deck__img--tall" src="assets/img/photo-d20.webp" srcset="assets/img/photo-d20-500.webp 500w, assets/img/photo-d20-960.webp 960w, assets/img/photo-d20.webp 853w" sizes="(max-width: 639px) 100vw, 50vw" alt="穿裙子的演員拿著麥克風在台上演出" loading="lazy" decoding="async" width="853" height="1280"><div class="deck__dots"><button type="button" class="deck__dot" aria-label="第 1 張，共 4 張" aria-current="true"><span></span></button><button type="button" class="deck__dot" aria-label="第 2 張，共 4 張"><span></span></button><button type="button" class="deck__dot" aria-label="第 3 張，共 4 張"><span></span></button><button type="button" class="deck__dot" aria-label="第 4 張，共 4 張"><span></span></button></div></div>
         <div class="dept__cols">
