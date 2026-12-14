@@ -51,7 +51,8 @@ function deepFrames() {
 // ---- the dives --------------------------------------------------------------------------
 const sheets = [...document.querySelectorAll('main > section.sheet, body > footer.deep')];
 const dives = [];
-for (let i = 0; i < sheets.length - 1; i++) {
+const DIVES = false; // the frame-tunnel transition between sheets is switched off
+for (let i = 0; DIVES && i < sheets.length - 1; i++) {
   const from = sheets[i], to = sheets[i + 1], deep = to.classList.contains('deep');
   const dive = document.createElement('div');
   dive.className = 'dive'; dive.setAttribute('aria-hidden', 'true');
