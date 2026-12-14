@@ -59,7 +59,6 @@ p{margin:0}
 
 /* a sheet of newsprint: each section is one, a little lighter than the one before */
 .sheet{position:relative;background:var(--paper);padding:calc(var(--navh) + 40px) var(--pad) 96px;overflow:hidden}
-.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(20,18,15,.07) .6px,transparent 1px);background-size:4px 4px}
 .sheet > *{position:relative;max-width:1280px;margin-inline:auto}
 .sheet[data-layer="1"]{--paper:#e4dfd2}
 .sheet[data-layer="2"]{--paper:#e9e5da}
@@ -81,8 +80,11 @@ p{margin:0}
 .front__lead{border-right:1px solid var(--ink);padding-right:clamp(24px,4vw,56px)}
 .kicker{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
 .kicker::before,.dot{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
-.front h1{font-size:clamp(48px,7.4vw,112px);margin-top:18px;line-height:1.02}
-.front__lead > p{margin-top:22px;font-size:clamp(19px,1.6vw,22px);line-height:1.7}
+.slogan,.front__lead > .slogan{margin:18px 0 0;font-weight:900;font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:-.02em}
+.slogan em{font-style:normal;color:var(--accent)}
+.front h1{font-size:clamp(36px,4.6vw,68px);margin-top:14px;line-height:1.08}
+.deep .slogan{margin:0 0 12px;color:#f3f0e8}
+.front__lead > p:not(.slogan){margin-top:22px;font-size:clamp(19px,1.6vw,22px);line-height:1.7}
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .count{position:relative;padding:18px 20px;margin-bottom:28px}
 .count__k{font-size:13px;letter-spacing:.2em;font-weight:700}
@@ -185,11 +187,9 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 /* the dive between sheets: the next sheet waits small and tilted inside this one, then fills the screen */
 .dive{position:relative;height:190vh;background:var(--from,#e7e3d7)}
 .dive__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.dive__stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(20,18,15,.07) .6px,transparent 1px);background-size:4px 4px}
 .dive__frames{position:absolute;inset:0;width:100%;height:100%}
 .dive__frames path{fill:none;stroke:var(--ink);stroke-linecap:round}
 .dive__win{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100svh;transform-origin:50% 50%;background:var(--to,#ece9df);box-shadow:0 30px 80px rgba(0,0,0,.28);overflow:hidden;will-change:transform}
-.dive__win::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(20,18,15,.07) .6px,transparent 1px);background-size:4px 4px}
 .dive__win .head{position:relative;max-width:1280px;margin:0 auto;padding:calc(var(--navh) + 40px) var(--pad) 0}
 .dive__win--deep{background:var(--void);color:#eceef4}
 .dive__win--deep::after{content:"";position:absolute;left:50%;top:38%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#e39a4c;box-shadow:0 0 30px 12px rgba(227,154,76,.45)}
@@ -239,6 +239,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
     <div class="front">
       <div class="front__lead">
         <p class="kicker">招工中，12/14 到 1/3</p>
+        <p class="slogan" lang="en">We want <em>you!</em></p>
         <h1 id="hero-h"><span class="nb">2027 財金之夜</span> <span class="nb">工人招募</span></h1>
         <p>May, 2027 活大怡仁堂<br>場務 美宣 影像 企劃</p>
         <div class="btns"><a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
@@ -362,6 +363,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   <svg class="deep__frames" data-frames aria-hidden="true"></svg>
   <div class="deep__glow" aria-hidden="true"></div>
   <div class="deep__body">
+    <p class="slogan" lang="en">We want <em>you!</em></p>
     <h2 id="deep-h">今年換你來做。</h2>
     <p class="deep__count">招工倒數 <span data-countdown-days>20 天</span>，1 月 3 日 23:59 截止</p>
     <a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
