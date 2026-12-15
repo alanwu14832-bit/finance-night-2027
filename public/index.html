@@ -19,10 +19,10 @@
 :root{
   --void:#05060d; --ink:#14120f; --muted:#5d5850; --accent:#c9772b; --accent-text:#94501a; --line:#14120f;
   --paper:#e7e3d7; --font:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --pad:clamp(20px,4.4vw,64px); --navh:64px;
+  --pad:clamp(20px,4.4vw,64px); --navh:80px;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--navh) + 12px);-webkit-text-size-adjust:100%}
+html{scroll-padding-top:calc(var(--navh) + 70px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--void);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.8;font-kerning:normal}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -33,41 +33,53 @@ p{margin:0}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* the masthead bar */
-.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--navh);display:flex;align-items:center;gap:20px;padding:0 var(--pad);
-  background:color-mix(in srgb,var(--bar-bg,#e7e3d7) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:background .5s,color .5s,border-color .5s}
-.bar.is-deep{--bar-bg:#05060d;color:#eceef4;--line:#2a2d3a}
+/* motion glass: frosted, edge-lit panels that sit over photographs and over the page as it scrolls */
+:root{--glass:rgba(252,250,244,.52);--glass-edge:rgba(255,255,255,.72);--glass-hi:rgba(255,255,255,.88);
+  --glass-shadow:0 12px 32px rgba(20,18,15,.16),0 2px 6px rgba(20,18,15,.08);--blur:blur(20px) saturate(180%);--spring:cubic-bezier(.2,.9,.25,1.12)}
+.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(20,18,15,.06),var(--glass-shadow)}
+.glass--dark{--glass:rgba(24,26,38,.42);--glass-edge:rgba(255,255,255,.2);--glass-hi:rgba(255,255,255,.26);--glass-shadow:0 16px 44px rgba(0,0,0,.45);color:#f3f0e8}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the bar: a floating capsule of glass. The frosting lives on ::before, so the link capsule inside can still see the page */
+.bar{position:fixed;z-index:50;top:12px;left:50%;width:min(1240px,calc(100% - 2 * var(--pad)));height:56px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:20px;padding:0 7px 0 22px;border-radius:999px;color:var(--ink);
+  transition:transform .55s var(--spring),opacity .35s ease,color .5s;animation:bar-in .8s var(--spring) backwards .1s}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(20,18,15,.06),var(--glass-shadow);transition:background .5s,border-color .5s,box-shadow .5s}
+.bar.is-deep{color:#eceef4;--glass:rgba(24,26,38,.5);--glass-edge:rgba(255,255,255,.16);--glass-hi:rgba(255,255,255,.2);--glass-shadow:0 14px 40px rgba(0,0,0,.45)}
+.bar.is-tucked{transform:translate(-50%,calc(-100% - 24px));opacity:0;pointer-events:none}
 .bar__logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.12em;white-space:nowrap}
 .bar__logo svg{width:22px;height:22px}
-.bar__links{display:flex;gap:4px;margin:0 auto}
-.bar__links a{text-decoration:none;padding:10px 12px;font-size:15px}
-.bar__links a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
-.bar .btn{padding:9px 16px;font-size:15px}
+.bar__links{position:relative;display:flex;gap:2px;margin:0 auto;padding:4px;border-radius:999px}
+.bar__links a{position:relative;z-index:1;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .25s}
+.bar__links a:hover{background:rgba(255,255,255,.3)}
+.bar.is-deep .bar__links a:hover{background:rgba(255,255,255,.08)}
+.bar__links a[aria-current="true"]{font-weight:900}
+.bar__lens,.index__lens{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;opacity:0;pointer-events:none;
+  background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(20,18,15,.05),0 2px 10px rgba(20,18,15,.14);
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.15),width .55s cubic-bezier(.2,.9,.25,1.15),opacity .3s}
+.bar.is-deep .bar__lens{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.bar .btn{min-height:42px;padding:8px 18px;font-size:15px;border-radius:999px}
 .bar.is-deep .btn{background:#eceef4;color:#05060d}
-.bar__lens{display:none}
-/* phone: the section links float under the bar as a capsule of frosted glass; a lens slides to the section you are in,
-   and the capsule tucks away while you scroll down and comes back when you scroll up */
+/* phone: the bar keeps the sign-up button; the section links float below it as their own capsule,
+   which tucks away while you scroll down, and gives its place to the department switcher inside 部門 */
 @media (max-width:760px){
-  .bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bar-bg,#e7e3d7)}
+  :root{--navh:70px}
+  .bar{top:8px;width:calc(100% - 20px);height:54px;padding:0 6px 0 16px}
+  .bar.is-tucked{transform:translateX(-50%);opacity:1;pointer-events:auto}
   .bar .btn{margin-left:auto;min-height:44px;padding:8px 14px;font-size:14px}
-  .bar__links{position:absolute;left:50%;top:calc(100% + 10px);margin:0;gap:0;padding:4px;border-radius:999px;transform:translateX(-50%);
-    background:rgba(255,253,246,.34);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
-    border:1px solid rgba(255,255,255,.6);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(20,18,15,.06),0 10px 28px rgba(20,18,15,.16),0 1px 3px rgba(20,18,15,.08);
-    transition:transform .5s cubic-bezier(.2,.9,.25,1.12),opacity .35s ease,background .5s,border-color .5s;animation:glass-in .7s cubic-bezier(.2,.9,.25,1.12) backwards .15s}
-  .bar__links a{position:relative;z-index:1;min-height:44px;display:flex;align-items:center;padding:0 15px;border-radius:999px;font-size:15px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-  .bar__links a:hover{text-decoration:none}
-  .bar__links a[aria-current="true"]{font-weight:900}
-  .bar__lens{display:block;position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;opacity:0;
-    background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(20,18,15,.05),0 2px 10px rgba(20,18,15,.14);
-    transition:transform .55s cubic-bezier(.2,.9,.25,1.15),width .55s cubic-bezier(.2,.9,.25,1.15),opacity .3s}
-  .bar.is-tucked .bar__links{transform:translate(-50%,-14px) scale(.86);opacity:0;pointer-events:none}
-  .bar.is-deep .bar__links{background:rgba(24,26,38,.42);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 28px rgba(0,0,0,.45)}
-  .bar.is-deep .bar__lens{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-  html{scroll-padding-top:calc(var(--navh) + 74px)}
+  .bar__links{position:absolute;left:50%;top:calc(100% + 8px);margin:0;gap:0;transform:translateX(-50%);
+    background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
+    box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(20,18,15,.06),var(--glass-shadow);
+    transition:transform .5s var(--spring),opacity .35s ease;animation:glass-in .7s var(--spring) backwards .2s}
+  .bar__links a{min-height:44px;padding:0 15px}
+  .bar__links a:hover{background:none}
+  .bar.is-tucked .bar__links,.bar.has-sub .bar__links{transform:translate(-50%,-14px) scale(.86);opacity:0;pointer-events:none}
+  html{scroll-padding-top:calc(var(--navh) + 66px)}
 }
+@keyframes bar-in{from{opacity:0;transform:translate(-50%,-16px) scale(.96)}}
 @keyframes glass-in{from{opacity:0;transform:translate(-50%,-10px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.bar__links,.bar__lens{animation:none!important;transition:none!important}}
 
 /* buttons: ink on paper, with a misregistered amber shadow on hover */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;background:var(--ink);color:#f3f0e8;text-decoration:none;font-family:var(--font);font-weight:700;font-size:17px;border:0;cursor:pointer;
@@ -79,7 +91,7 @@ p{margin:0}
 .btn--line:hover{box-shadow:inset 0 0 0 1.5px var(--ink),4px 4px 0 0 var(--accent)}
 
 /* a sheet of newsprint: each section is one, a little lighter than the one before */
-.sheet{position:relative;background:var(--paper);padding:calc(var(--navh) + 40px) var(--pad) 96px;overflow:hidden}
+.sheet{position:relative;background:var(--paper);padding:calc(var(--navh) + 40px) var(--pad) 96px;overflow:hidden;overflow:clip}
 .sheet > *{position:relative;max-width:1280px;margin-inline:auto}
 .sheet[data-layer="1"]{--paper:#e4dfd2}
 .sheet[data-layer="2"]{--paper:#e9e5da}
@@ -106,11 +118,7 @@ p{margin:0}
 .deep .slogan{margin:0 0 12px;color:#f3f0e8}
 .front__lead > p:not(.slogan){margin-top:22px;font-size:clamp(19px,1.6vw,22px);line-height:1.7}
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.count{position:relative;padding:18px 20px;margin-bottom:28px}
-.count__k{font-size:13px;letter-spacing:.2em;font-weight:700}
-.count__n{font-size:clamp(54px,6vw,84px);font-weight:900;line-height:1;margin:6px 0 4px}
-.count__n small{font-size:.32em;font-weight:700;margin-left:6px}
-.count__d{font-size:15px}
+
 .toc{border-top:3px solid var(--ink);padding-top:10px}
 .toc h2{font-size:18px;letter-spacing:.2em}
 .toc ol{list-style:none;margin:8px 0 0;padding:0}
@@ -149,72 +157,128 @@ p{margin:0}
 .chief__role{margin:14px 0 0;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
 .chief__name{margin:2px 0 0;font-size:clamp(17px,2.2vw,32px);font-weight:900;line-height:1.25}
 .chief__line{margin:10px 0 0;font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
-/* department heads: photograph and a short self-introduction before the department's photographs */
-/* each head: photograph, name and their own words, centred like 召部 */
-.heads{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:30px 20px}
-.head-card{flex:0 1 180px;min-width:0;text-align:center}
-/* 影像部 and 企劃部 sit two to a row: the photo keeps its size, the words get the width */
-#d-film .head-card,#d-plan .head-card{flex:0 1 calc(50% - 10px)}
-#d-film .head-card__pic,#d-plan .head-card__pic{width:min(100%,180px);margin-inline:auto}
-/* 場務部 and 美宣部 sit three to a row: the cards share the whole column, the photo stays 180px */
-#d-stage .heads,#d-art .heads{gap:30px 14px}
-#d-stage .head-card,#d-art .head-card{flex:1 1 0}
-#d-stage .head-card__pic,#d-art .head-card__pic{width:min(100%,180px);margin-inline:auto}
+/* department heads: photograph, name and their own words, centred in one row */
+.heads{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 28px}
+.head-card{flex:0 1 250px;min-width:0;text-align:center}
+.head-card__pic{width:min(100%,180px);margin-inline:auto}
 .head-card__name{margin:12px 0 0;font-size:18px;font-weight:900;line-height:1.3}
 .head-card__intro{margin:6px 0 0;font-size:14px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
 .is-pending{color:var(--muted)}
 .nw{white-space:nowrap}
 p,li,figcaption,address{text-wrap:pretty}
-/* layer 3: departments */
-.index{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:26px;font-size:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
-.index > span{margin-right:12px;font-weight:700}
-.index a{padding:10px 16px;text-decoration:none;border-left:1px solid color-mix(in srgb,var(--ink) 35%,transparent);font-weight:700}
-.index a:hover{background:var(--ink);color:var(--paper)}
-.depts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px}
-.dept{padding:32px clamp(20px,2.2vw,32px) 40px;border-top:3px solid var(--ink)}
-/* two departments in a row share row lines (name, heads, text, photos, lists), so their columns line up */
-@supports (grid-template-rows:subgrid){.dept{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.dept > *{align-self:start}}
-.dept:nth-child(odd){border-right:1px solid var(--ink);padding-left:0}
-.dept:nth-child(even){padding-right:0}
-.dept h3{font-size:clamp(32px,3.4vw,48px)}
-.dept__heads{margin-top:18px;font-size:13px;letter-spacing:.2em;font-weight:900;border-bottom:1px solid var(--ink);padding-bottom:4px}
-.dept__line{margin-top:16px;font-size:17px;line-height:1.8;white-space:pre-line}
-.dept .deck{margin-top:22px}
-.dept__cols{display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:22px;font-size:15.5px}
+/* layer 3: the department switcher is a glass capsule that stays in view while you read the departments */
+.index{position:sticky;top:calc(var(--navh) + 4px);z-index:20;display:flex;width:max-content;max-width:100%;margin:28px auto 0;padding:4px;gap:0;border-radius:999px;
+  background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(20,18,15,.06),var(--glass-shadow);transition:top .55s var(--spring)}
+html.bar-tucked .index{top:12px}
+.index a{position:relative;z-index:1;min-height:44px;display:flex;align-items:center;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.index a[aria-current="true"]{font-weight:900}
+/* each department takes the full width: heads in one row, then its words beside its photographs */
+.depts{display:grid;grid-template-columns:minmax(0,1fr);margin-top:36px}
+.dept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);
+  grid-template-areas:"name name" "label label" "heads heads" "line deck" "cols deck";grid-template-rows:auto auto auto auto 1fr;
+  padding:44px 0 60px;border-top:3px solid var(--ink)}
+.dept > h3{grid-area:name;font-size:clamp(32px,3.4vw,48px)}
+.dept__heads{grid-area:label;margin-top:18px;font-size:13px;letter-spacing:.2em;font-weight:900;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.dept > .heads{grid-area:heads}
+.dept__line{grid-area:line;margin-top:34px;font-size:17px;line-height:1.85;white-space:pre-line}
+.dept > .deck{grid-area:deck;align-self:start;position:sticky;top:calc(var(--navh) + 76px);margin-top:40px}
+.dept__cols{grid-area:cols;align-self:start;display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:26px;font-size:15.5px}
 .dept__label{font-size:13px;letter-spacing:.2em;font-weight:900;border-bottom:1px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
 .dept__list{margin:0;padding:0;list-style:none}
 .dept__list li{padding:5px 0 5px 16px;position:relative;line-height:1.6}
 .dept__list li::before{content:"";position:absolute;left:0;top:.95em;width:6px;height:6px;background:var(--accent)}
-.deck{position:relative;width:100%;aspect-ratio:3/2;background:#1a1916;overflow:hidden}
+.deck{position:relative;width:100%;aspect-ratio:3/2;background:#1a1916;overflow:hidden;touch-action:pan-y}
 .deck__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .deck__img:first-child,.deck__img.is-on{opacity:1}
 .deck.is-running .deck__img:not(.is-on){opacity:0}
 .deck__img--tall{object-fit:contain}
-.deck__dots{position:absolute;left:6px;bottom:2px;display:flex;z-index:2}
-.deck__dot{width:32px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.deck__dot span{width:8px;height:8px;border-radius:50%;background:rgba(243,240,232,.5);transition:background .3s,transform .3s}
-.deck__dot[aria-current="true"] span{background:#f3f0e8;transform:scale(1.25)}
+/* a department's photo controls: a small glass capsule on the photograph */
+.deck__dots{display:flex;align-items:center}
+.deck__ctrl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;padding:3px;border-radius:999px;
+  background:rgba(24,24,30,.26);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.28)}
+.deck__btn{width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.deck__btn:hover{background:rgba(255,255,255,.18)}
+.deck__btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.deck__dot{width:22px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.deck__dot span{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.5);transition:width .45s var(--spring),background .3s}
+.deck__dot[aria-current="true"] span{width:18px;background:#fff}
 
-/* layer 4: last year, printed photographs in columns */
-.gallery{columns:3 300px;column-gap:20px;margin-top:36px}
-.gallery__item{margin:0 0 20px;break-inside:avoid}
-.gallery__item img{height:auto}
+/* the countdown: a glass card over a blurred strip of last year's group photo; its numbers roll as they change */
+.count{position:relative;overflow:hidden;isolation:isolate;padding:22px 24px 20px;margin-bottom:28px;border-radius:26px;color:#fff;
+  border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,0,0,.12),0 18px 44px rgba(20,18,15,.24)}
+.count__bg{position:absolute;inset:-40px;z-index:-2}
+.count__bg img{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.5) brightness(.62);transform:scale(1.1);animation:count-drift 20s ease-in-out infinite alternate}
+.count::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(155deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 50%,rgba(10,10,14,.2))}
+.count__k{font-size:13px;letter-spacing:.2em;font-weight:700;color:rgba(255,255,255,.86)}
+.count__n{font-size:clamp(54px,6vw,84px);font-weight:900;line-height:1;margin:10px 0 6px;display:flex;align-items:baseline}
+.count__n small{font-size:.32em;font-weight:700;margin-left:8px}
+.count__t{font-size:16px;font-weight:700;line-height:1;letter-spacing:.04em;color:rgba(255,255,255,.92)}
+.count__d{margin-top:12px;font-size:15px;color:rgba(255,255,255,.82)}
+.odo{display:inline-flex;line-height:1}
+.odo__d{display:inline-block;height:1em;overflow:hidden;font-variant-numeric:tabular-nums}
+.odo__s{display:flex;flex-direction:column;transition:transform 1s var(--spring)}
+.odo__s span{height:1em;line-height:1;text-align:center}
+.odo__c{white-space:pre}
+@keyframes count-drift{to{transform:scale(1.2) translate(-4%,3%)}}
+
+/* layer 4: last year, in even rows of the same height; a photograph opens full screen */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.gallery__item{margin:0;aspect-ratio:3/2;cursor:zoom-in}
+.gallery__item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--spring)}
+.gallery__item img[height="1280"]{object-fit:contain}
+.gallery__item:hover img{transform:scale(1.03)}
+.gallery__item:focus-visible{outline-offset:4px}
+@media (max-width:1023px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery__item:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
+@media (max-width:639px){.gallery{grid-template-columns:minmax(0,1fr);gap:14px}.gallery__item:last-child:nth-child(odd){width:100%}}
 html.fx-fade [data-fade]{opacity:0;transform:translateY(28px);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.16,1,.3,1);transition-delay:var(--fd,0ms)}
 html.fx-fade [data-fade].is-in{opacity:1;transform:none}
+/* the full-screen viewer: the page blurs behind it, the controls are glass */
+.lb{position:fixed;inset:0;z-index:100;color:#f3f0e8;display:grid;place-items:center;padding:72px clamp(12px,4vw,48px) 96px;background:rgba(8,8,12,.6);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s;touch-action:pan-y}
+.lb.is-open{opacity:1;visibility:visible;transition:opacity .4s ease}
+.lb__img{max-width:min(1280px,100%);max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.55);
+  opacity:0;transform:translateX(var(--dx,0px)) scale(.95);transition:opacity .35s ease,transform .6s var(--spring)}
+.lb__img.is-in{opacity:1;transform:none}
+.lb__bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px}
+.lb__btn,.lb__close{width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.lb__btn:hover,.lb__close:hover{background:rgba(255,255,255,.14)}
+.lb__btn svg,.lb__close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lb__n{min-width:70px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.lb__close{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px}
 
-/* layer 5: the reader's poll */
-.poll{margin-top:30px;border:2px solid var(--ink);padding:clamp(20px,3vw,36px)}
+/* layer 5: the reader's poll, a glass card over a soft warm-and-blue glow */
+.poll-wrap{position:relative;margin-top:30px}
+.poll__glow{position:absolute;inset:-8% -4%;z-index:0;pointer-events:none;filter:blur(48px);opacity:.8;
+  background:radial-gradient(40% 60% at 16% 30%,rgba(201,119,43,.55),transparent 70%),radial-gradient(38% 58% at 84% 70%,rgba(92,116,190,.42),transparent 70%),radial-gradient(30% 40% at 58% 18%,rgba(227,154,76,.36),transparent 70%);
+  animation:glow-drift 14s ease-in-out infinite alternate}
+@keyframes glow-drift{to{transform:translate(2%,-3%) scale(1.06)}}
+.poll{position:relative;z-index:1;border-radius:28px;padding:clamp(22px,3.4vw,40px);
+  background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(20,18,15,.06),var(--glass-shadow)}
+.quiz__bar{height:6px;border-radius:99px;background:rgba(20,18,15,.08);overflow:hidden;margin-bottom:18px}
+.quiz__bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),#e7a865);transform-origin:left;transform:scaleX(var(--b));animation:quiz-fill .8s var(--spring) both}
+@keyframes quiz-fill{from{transform:scaleX(var(--a))}to{transform:scaleX(var(--b))}}
+.quiz__step{animation:step-in .55s var(--spring) both}
+@keyframes step-in{from{opacity:0;transform:translateX(18px)}}
 .quiz__count{font-size:14px;letter-spacing:.15em;font-weight:700;color:var(--muted)}
 .quiz__q{font-size:clamp(24px,2.6vw,34px);margin:8px 0 20px}
-.quiz__opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quiz__opt{width:100%;min-height:56px;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;background:transparent;color:var(--ink);border:1px solid var(--ink);font-family:var(--font);font-size:17px;cursor:pointer;transition:background .2s}
-.quiz__opt::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--ink)}
-.quiz__opt:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.quiz__opt:hover::before{background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}
+.quiz__opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz .quiz__opt{width:100%;min-height:58px;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 18px;color:var(--ink);font-family:var(--font);font-size:17px;cursor:pointer;
+  border-radius:18px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 10px rgba(20,18,15,.06);
+  transition:background .25s,transform .35s var(--spring),box-shadow .25s}
+@media (hover:hover){.quiz .quiz__opt:hover{background:rgba(255,255,255,.72);transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(20,18,15,.12)}}
+.quiz .quiz__opt:active{transform:translateY(0) scale(.985)}
+.quiz__opt::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:6px}
+@media (hover:hover){.quiz__opt:hover::before{background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}}
+.quiz__res{animation:res-in .9s var(--spring) both}
+@keyframes res-in{from{opacity:0;transform:translateY(30px) scale(.97)}}
 .quiz__res p{margin-bottom:12px}
 .quiz__line{white-space:pre-line}
 .quiz__res .btns{margin-top:18px}
 .quiz .btn--secondary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.quiz__res .btn{border-radius:999px}
 
 /* the deepest layer: the tunnel's end, its one warm light and the one person under it */
 .deep{position:relative;background:var(--void);color:#eceef4;padding:calc(var(--navh) + 80px) var(--pad) 40px;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
@@ -226,11 +290,25 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 .deep h2{font-size:clamp(40px,6vw,92px)}
 .deep__count{margin-top:18px;color:#b9bdca;font-size:18px}
 .deep .btn{background:#eceef4;color:#05060d;margin-top:28px}
-.deep__figure{width:18px;margin:56px auto 0;fill:#eceef4}
+.deep__figure{display:block;width:18px;margin:48px auto 0;fill:#eceef4}
 .deep__foot{position:relative;z-index:2;max-width:1280px;width:100%;margin:64px auto 0;border-top:1px solid #2a2d3a;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:#b9bdca}
 .deep__foot address{font-style:normal}
 .deep__foot a{color:#eceef4}
 .footer__legal{cursor:default;user-select:none}
+/* the sign-up panel: dark glass with the warm light glowing through it */
+.deep__cta{position:relative;display:inline-block;margin-top:30px}
+.deep__warm{position:absolute;left:50%;top:50%;width:150%;height:190%;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(227,154,76,.55),rgba(227,154,76,.16) 55%,transparent);filter:blur(24px);animation:warm 6s ease-in-out infinite alternate}
+@keyframes warm{to{opacity:.7;transform:translate(-50%,-50%) scale(1.08)}}
+.deep__panel{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px clamp(24px,4vw,48px);border-radius:28px;
+  background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.2),0 24px 60px rgba(0,0,0,.5)}
+.deep__panel .deep__count{margin:0}
+.deep__panel .btn{margin:0;border-radius:999px}
+@media (prefers-reduced-motion:reduce){
+  .bar,.bar__links,.bar__lens,.index,.index__lens,.deck__dot span,.odo__s,.quiz__bar i,.quiz__step,.quiz__res,.lb,.lb__img,.gallery__item img,.quiz .quiz__opt{animation:none!important;transition:none!important}
+  .count__bg img,.poll__glow,.deep__warm{animation:none!important}
+}
 
 /* the dive between sheets: the next sheet waits small and tilted inside this one, then fills the screen */
 .dive{position:relative;height:190vh;background:var(--from,#e7e3d7)}
@@ -261,13 +339,16 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   .chiefs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
   .chief__line{font-size:14px;line-height:1.7}
   .heads{gap:26px 16px}
-  .head-card,#d-stage .head-card,#d-art .head-card{flex:0 1 calc(50% - 8px)}
-  #d-stage .heads,#d-art .heads{gap:26px 16px}
+  .head-card{flex:0 1 calc(50% - 8px)}
+  .index{top:calc(var(--navh) + 8px)}
+  html.bar-tucked .index{top:calc(var(--navh) + 8px)}
+  .index a{padding:0 14px;font-size:15px}
   .head-card__intro{font-size:13.5px}
   .front__lead{border-right:0;padding-right:0;border-bottom:1px solid var(--ink);padding-bottom:32px}
-  .depts{grid-template-columns:1fr}
-  .dept,.dept:nth-child(odd),.dept:nth-child(even){border-right:0;padding-left:0;padding-right:0}
-  .dept{display:block}
+  .dept{display:block;padding:32px 0 40px}
+  .dept__line{margin-top:22px}
+  .dept > .deck{position:relative;top:auto;margin-top:22px}
+  .count__t{font-size:15px}
   .dept__cols{grid-template-columns:1fr}
   .quiz__opts{grid-template-columns:1fr}
   .btns .btn{flex:1 1 100%;justify-content:center}
@@ -302,9 +383,11 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
         <div class="btns"><a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
       <aside>
-        <div class="count" data-sk="box">
+        <div class="count">
+          <div class="count__bg" aria-hidden="true"><img src="assets/img/photo-r5-500.webp" alt="" decoding="async" width="500" height="333"></div>
           <p class="count__k">招工倒數</p>
-          <p class="count__n"><span data-countdown-days>20 天</span></p>
+          <p class="count__n"><span class="odo" data-odo-days aria-hidden="true"></span><small aria-hidden="true">天</small><span class="vh" data-countdown-days>20 天</span></p>
+          <p class="count__t" aria-hidden="true"><span class="odo" data-odo-clock></span></p>
           <p class="count__d">1 月 3 日 23:59 截止</p>
         </div>
         <nav class="toc" aria-label="本期內容">
@@ -449,7 +532,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   <section class="sheet" data-layer="5" data-name="測驗" id="quiz" aria-labelledby="quiz-h">
     <div class="head"><div class="row"><b>讀者投票</b></div>
       <h2 id="quiz-h"><span class="nb">五題測驗，</span><span class="nb">找你的部門。</span></h2></div>
-    <div class="poll"><div class="quiz" id="qz" aria-live="polite"></div></div>
+    <div class="poll-wrap"><div class="poll__glow" aria-hidden="true"></div><div class="poll"><div class="quiz" id="qz" aria-live="polite"></div></div></div>
   </section>
 </main>
 
@@ -460,8 +543,10 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   <div class="deep__body">
     <p class="slogan" lang="en">We want <em>you!</em></p>
     <h2 id="deep-h">今年換你來做。</h2>
-    <p class="deep__count">招工倒數 <span data-countdown-days>20 天</span>，1 月 3 日 23:59 截止</p>
-    <a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="deep__cta"><div class="deep__warm" aria-hidden="true"></div><div class="deep__panel">
+      <p class="deep__count">招工倒數 <span data-countdown-days>20 天</span>，1 月 3 日 23:59 截止</p>
+      <a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div></div>
     <svg class="deep__figure" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg>
   </div>
   <div class="deep__foot">
@@ -472,11 +557,19 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 </footer>
 <script type="module">
 const depts=[{"k":"stage","n":"場務","line":"場務部在之夜前通常不會有什麼工作，但是卻是之夜當天要順利進行最不可或缺的角色！\n之夜當天從搬器材、播舞台視覺到門控，現場的事都是場務在跑，音控燈控也要幫忙。最後還可以認識部長們（財金三帥）"},{"k":"art","n":"美宣","line":"美宣部負責撐起之夜整場活動的視覺設計，從一開始的主視覺、社群帳號經營、文案編撰、文宣品設計跟製作。\n還有整場之夜的舞台視覺和簡報，都由你們設計！\n今年之夜我們想透過更多元的舞台設計讓觀眾可以獲得更上一層樓的視覺饗宴，所以如果你對於舞台設計有興趣，或是平常穿梭於各大音樂祭/舞團表演之間，我們也歡迎你的加入！"},{"k":"film","n":"影像","line":"影像部負責從一開始的團照拍攝、協助宣傳片拍攝及剪輯、到最後之夜當天幫各位表演者拍攝。如果你平常喜歡幫大家出片，又或是想要挑戰在高 ISO、低曝光、舞台燈隨時直噴感光元件的環境裡，幫大家出片，都歡迎你的加入！"},{"k":"plan","n":"企劃","line":"如果你平常喜歡滑reels滑到凌晨、快要Final就會覺得手機特別好玩、平常幹話講不停。又或是你是人群中的開心果，喜歡表演。This is exactly the place for you!\n\n企劃部簡單來說做兩件事情：\n第一個是宣傳片的腳本撰寫跟拍攝。在這邊你可以把你平常看的各種Brain rot 爛片用在宣傳上，或是身歷其境成為各種爛片的主角！（想紅這邊請，夠強流量會爆）無論你是有經驗或是想嘗試，我們都歡迎你！\n第二個則是之夜當天的串劇，在這邊，你可以得到財金周星馳陳義臻的親自教導，從一開始串劇腳本的撰寫、串劇影片拍攝、再到之夜當天串劇的表演！這邊也完全可以運用到你們平常嚴肅學習的各種爛梗，融入劇本之後把你們的故事展現在之夜舞台上！"}];
-// the countdown in the hero's float card
+// the countdown: days and a live clock, each digit rolls when it changes
 const dl=new Date(2027,0,3,23,59,59);
 const cds=[...document.querySelectorAll('[data-countdown-days]')];
-const tick=()=>{const ms=dl-new Date();cds.forEach(cd=>cd.textContent=ms>0?Math.floor(ms/864e5)+' 天':'已截止')};
-tick();setInterval(tick,6e4);
+const odoD=document.querySelector('[data-odo-days]'),odoC=document.querySelector('[data-odo-clock]');
+const pad2=n=>String(n).padStart(2,'0');
+const odo=(el,txt)=>{if(!el||el.dataset.v===txt)return;const fresh=el.dataset.v===undefined||el.dataset.v.length!==txt.length;el.dataset.v=txt;
+  if(fresh)el.innerHTML=[...txt].map(c=>/\d/.test(c)?'<span class="odo__d"><span class="odo__s">'+'0123456789'.split('').map(n=>'<span>'+n+'</span>').join('')+'</span></span>':'<span class="odo__c">'+c+'</span>').join('');
+  const set=()=>[...el.children].forEach((ch,i)=>{if(ch.classList.contains('odo__d'))ch.firstChild.style.transform='translateY('+(-txt[i])+'em)'});
+  if(fresh)requestAnimationFrame(()=>requestAnimationFrame(set));else set()};
+const tick=()=>{const ms=dl-new Date();const d=Math.max(0,Math.floor(ms/864e5));cds.forEach(cd=>{const t=ms>0?d+' 天':'已截止';if(cd.textContent!==t)cd.textContent=t});
+  if(ms>0){const r=ms%864e5;odo(odoD,String(d));odo(odoC,pad2(Math.floor(r/36e5))+' 時 '+pad2(Math.floor(r%36e5/6e4))+' 分 '+pad2(Math.floor(r%6e4/1e3))+' 秒')}
+  else{odo(odoD,'0');if(odoC)odoC.textContent='已截止'}};
+tick();setInterval(tick,1000);
 // the quiz: five questions, one at a time
 const qs=[
   {q:'週末空下來，你最可能在做什麼？',o:[['滑 Reels 滑到停不下來，還會轉給朋友','plan'],['逛展、收藏好看的設計','art'],['帶相機出門到處拍','film'],['幫朋友張羅活動、跑腿打點','stage']]},
@@ -489,7 +582,7 @@ const qz=document.getElementById('qz');let qi=0,sc={};
 function render(){
   if(qi<qs.length){
     const q=qs[qi];
-    qz.innerHTML=`<p class="quiz__count">第 ${qi+1} 題，共 ${qs.length} 題</p><h3 class="quiz__q">${q.q}</h3><ul class="quiz__opts">${q.o.map(o=>`<li><button class="btn btn--secondary quiz__opt" type="button" data-k="${o[1]}">${o[0]}</button></li>`).join('')}</ul>`;
+    qz.innerHTML=`<div class="quiz__bar" aria-hidden="true"><i style="--a:${qi/qs.length};--b:${(qi+1)/qs.length}"></i></div><div class="quiz__step"><p class="quiz__count">第 ${qi+1} 題，共 ${qs.length} 題</p><h3 class="quiz__q">${q.q}</h3><ul class="quiz__opts">${q.o.map(o=>`<li><button class="btn btn--secondary quiz__opt" type="button" data-k="${o[1]}">${o[0]}</button></li>`).join('')}</ul></div>`;
   } else {
     const rk=[...depts].sort((a,b)=>(sc[b.k]||0)-(sc[a.k]||0)),best=rk[0],sec=rk[1];
     qz.innerHTML=`<div class="quiz__res"><p class="quiz__count">最適合你的是</p><h3 class="quiz__q">${best.n}部</h3><p class="quiz__line">${best.line}</p><p>第二志願可以考慮${sec.n}部。</p><div class="btns"><a class="btn btn--secondary" href="#d-${best.k}">看${best.n}部會學到什麼</a><button class="btn btn--secondary" type="button" data-redo>重新測一次</button></div></div>`;
@@ -507,15 +600,55 @@ render();
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('is-in'));return}
   const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty('--fd',(n++*140)+'ms');e.target.classList.add('is-in');io.unobserve(e.target)})},{rootMargin:'0px 0px -12% 0px',threshold:.12});
   els.forEach(e=>io.observe(e));})();
-// a department's photographs cross-fade every 4 s while in view; a dot picks one and stops the turn
+// a department's photographs cross-fade every 4 s while in view; the glass capsule on the photo steps through them, and a swipe does too
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arrow=d=>'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="'+(d<0?'M9 2 4 7l5 5':'M5 2l5 5-5 5')+'"/></svg>';
   document.querySelectorAll('[data-deck]').forEach(d=>{const im=[...d.querySelectorAll('.deck__img')],dots=[...d.querySelectorAll('.deck__dot')];if(im.length<2)return;
     let i=0,t=0,seen=false,stopped=reduce;d.classList.add('is-running');
-    const show=n=>{i=n;im.forEach((x,k)=>x.classList.toggle('is-on',k===n));dots.forEach((x,k)=>x.setAttribute('aria-current',k===n?'true':'false'));};
+    const show=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('is-on',k===i));dots.forEach((x,k)=>x.setAttribute('aria-current',k===i?'true':'false'));};
+    const dotsBox=d.querySelector('.deck__dots');const ctrl=document.createElement('div');ctrl.className='deck__ctrl';
+    const mk=dir=>{const b=document.createElement('button');b.type='button';b.className='deck__btn';b.setAttribute('aria-label',dir<0?'上一張':'下一張');b.innerHTML=arrow(dir);b.addEventListener('click',()=>{stopped=true;clearTimeout(t);show(i+dir)});return b};
+    d.insertBefore(ctrl,dotsBox);ctrl.append(mk(-1),dotsBox,mk(1));
     show(0);
-    const tick=()=>{clearTimeout(t);if(stopped||!seen)return;t=setTimeout(()=>{show((i+1)%im.length);tick()},4000)};
+    const tick=()=>{clearTimeout(t);if(stopped||!seen)return;t=setTimeout(()=>{show(i+1);tick()},4000)};
     dots.forEach((b,k)=>b.addEventListener('click',()=>{stopped=true;clearTimeout(t);show(k)}));
+    let sx=null;d.addEventListener('pointerdown',e=>{if(!e.target.closest('.deck__ctrl'))sx=e.clientX});
+    d.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){stopped=true;clearTimeout(t);show(i+(dx<0?1:-1))}});
     new IntersectionObserver(es=>{seen=es[0].isIntersecting;tick()}).observe(d);});})();
+
+// last year's photographs open full screen over the blurred page; arrows, keys and a swipe step through them
+(()=>{const items=[...document.querySelectorAll('.gallery__item')];if(!items.length)return;const imgs=items.map(f=>f.querySelector('img'));
+  const ic=p=>'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="'+p+'"/></svg>';
+  const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','去年之夜的照片');
+  lb.innerHTML='<img class="lb__img" alt=""><button class="lb__close glass glass--dark" type="button" aria-label="關閉">'+ic('M2 2l10 10M12 2 2 12')+'</button>'+
+    '<div class="lb__bar glass glass--dark"><button class="lb__btn" type="button" data-d="-1" aria-label="上一張">'+ic('M9 2 4 7l5 5')+'</button><span class="lb__n" aria-live="polite"></span><button class="lb__btn" type="button" data-d="1" aria-label="下一張">'+ic('M5 2l5 5-5 5')+'</button></div>';
+  document.body.appendChild(lb);
+  const big=lb.querySelector('.lb__img'),num=lb.querySelector('.lb__n');let i=0,back=null,swiped=false,seq=0;
+  const show=(k,dir)=>{i=(k+imgs.length)%imgs.length;const src=imgs[i],url=src.getAttribute('src'),my=++seq;
+    big.classList.remove('is-in');big.style.setProperty('--dx',(dir||0)*36+'px');num.textContent=(i+1)+' / '+imgs.length;
+    const pre=new Image();pre.onload=()=>{if(my!==seq)return;big.src=url;big.alt=src.alt;requestAnimationFrame(()=>requestAnimationFrame(()=>big.classList.add('is-in')))};pre.src=url};
+  const open=k=>{back=document.activeElement;show(k,0);lb.classList.add('is-open');document.documentElement.style.overflow='hidden';lb.querySelector('.lb__close').focus({preventScroll:true})};
+  const close=()=>{lb.classList.remove('is-open');document.documentElement.style.overflow='';back&&back.focus({preventScroll:true})};
+  items.forEach((f,k)=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','放大照片：'+imgs[k].alt);
+    f.addEventListener('click',()=>open(k));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}})});
+  lb.addEventListener('click',e=>{if(swiped){swiped=false;return}const b=e.target.closest('.lb__btn');if(b){const d=+b.dataset.d;show(i+d,d);return}
+    if(e.target.closest('.lb__close')||e.target===lb)close()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('is-open'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1,1);else if(e.key==='ArrowLeft')show(i-1,-1);
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')],a=f.indexOf(document.activeElement);
+      if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
+  let sx=null;lb.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX});
+  lb.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){swiped=true;show(i+(dx<0?1:-1),dx<0?1:-1);setTimeout(()=>swiped=false,350)}});})();
+
+// the department switcher: a lens slides to the department you are reading
+(()=>{const ix=document.querySelector('.index');if(!ix)return;const ls=[...ix.querySelectorAll('a')];
+  const lens=document.createElement('span');lens.className='index__lens';lens.setAttribute('aria-hidden','true');ix.appendChild(lens);
+  const secs=ls.map(a=>document.querySelector(a.getAttribute('href')));let cur;
+  const place=a=>{if(!a){lens.style.opacity=0;return}lens.style.opacity=1;lens.style.width=a.offsetWidth+'px';lens.style.transform='translateX('+a.offsetLeft+'px)'};
+  const pick=()=>{const y=innerHeight*.45;let hit=null;secs.forEach((s,k)=>{if(!s)return;const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)hit=ls[k]});
+    if(hit!==cur){cur=hit;ls.forEach(l=>l.setAttribute('aria-current',l===hit?'true':'false'));place(hit)}};
+  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick()})},{passive:true});
+  addEventListener('resize',()=>place(cur));pick();})();
 
 // keep the last three characters of every line run together, so no line ends with a single character
 const tie=(()=>{const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null;
@@ -533,15 +666,18 @@ const tie=(()=>{const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Han
       for(let c=cuts.length-1;c>=0;c--)wrapEnd(nd,cuts[c])})});
   run(document);new MutationObserver(()=>run(document.getElementById('qz'))).observe(document.getElementById('qz'),{childList:true});return run})();
 
-// phone: the glass capsule follows the section in view and tucks away while scrolling down
+// the bar's lens follows the section in view; the bar (desktop) or its link capsule (phone) tucks away while scrolling down
 (()=>{const bar=document.getElementById('bar'),nav=bar.querySelector('.bar__links'),lens=nav.querySelector('.bar__lens');
   const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
   const place=a=>{if(!a){lens.style.opacity=0;return}lens.style.opacity=1;lens.style.width=a.offsetWidth+'px';lens.style.transform='translateX('+a.offsetLeft+'px)'};
   let cur=null;const set=a=>{if(a===cur)return;cur=a;links.forEach(l=>l.setAttribute('aria-current',l===a?'true':'false'));place(a)};
   const pick=()=>{const y=innerHeight*.35;let hit=null;secs.forEach((s,k)=>{if(!s)return;const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)hit=links[k]});set(hit)};
+  const root=document.documentElement,tuck=v=>{bar.classList.toggle('is-tucked',v);root.classList.toggle('bar-tucked',v)};
+  const ix=document.querySelector('.index'),phone=matchMedia('(max-width:760px)');
+  const sub=()=>{if(!ix)return;const r=ix.getBoundingClientRect(),top=parseFloat(getComputedStyle(ix).top)||0;bar.classList.toggle('has-sub',phone.matches&&r.top<=top+2&&r.bottom>0&&cur===links[1])};
   let last=scrollY,raf=0,hold=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,d=y-last;
-    if(Math.abs(d)>6){if(Date.now()>hold)bar.classList.toggle('is-tucked',d>0&&y>innerHeight*.6);last=y}pick()})},{passive:true});
-  links.forEach(a=>a.addEventListener('click',()=>{hold=Date.now()+1500;bar.classList.remove('is-tucked');set(a)}));
+    if(Math.abs(d)>6){if(Date.now()>hold)tuck(d>0&&y>innerHeight*.6);last=y}pick();sub()})},{passive:true});
+  links.forEach(a=>a.addEventListener('click',()=>{hold=Date.now()+1500;tuck(false);set(a)}));
   addEventListener('resize',()=>place(cur));pick();})();
 
 </script>
