@@ -163,6 +163,8 @@ p{margin:0}
 .head-card__name{margin:12px 0 0;font-size:18px;font-weight:900;line-height:1.3}
 .head-card__intro{margin:6px 0 0;font-size:14px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
 .is-pending{color:var(--muted)}
+.nw{white-space:nowrap}
+p,li,figcaption,address{text-wrap:pretty}
 /* layer 3: departments */
 .index{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:26px;font-size:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
 .index > span{margin-right:12px;font-weight:700}
@@ -201,7 +203,7 @@ html.fx-fade [data-fade]{opacity:0;transform:translateY(28px);transition:opacity
 html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 
 /* layer 5: the reader's poll */
-.poll{max-width:880px;margin-top:30px;border:2px solid var(--ink);padding:clamp(20px,3vw,36px)}
+.poll{margin-top:30px;border:2px solid var(--ink);padding:clamp(20px,3vw,36px)}
 .quiz__count{font-size:14px;letter-spacing:.15em;font-weight:700;color:var(--muted)}
 .quiz__q{font-size:clamp(24px,2.6vw,34px);margin:8px 0 20px}
 .quiz__opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -245,6 +247,10 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   html.fx-fade [data-fade]{opacity:1;transform:none;transition:none}
 }
 
+@media (max-width:760px){
+  .mast__title{font-size:min(46px,12.2vw)}
+  .deep__foot{justify-content:center;text-align:center;background:var(--void);width:auto;margin-inline:calc(-1 * var(--pad));padding:20px var(--pad) 8px}
+}
 @media (max-width:760px){
   .lead-photo{display:block;margin-bottom:16px}
   #front{padding-top:calc(var(--navh) + 76px)}
@@ -510,6 +516,22 @@ render();
     const tick=()=>{clearTimeout(t);if(stopped||!seen)return;t=setTimeout(()=>{show((i+1)%im.length);tick()},4000)};
     dots.forEach((b,k)=>b.addEventListener('click',()=>{stopped=true;clearTimeout(t);show(k)}));
     new IntersectionObserver(es=>{seen=es[0].isIntersecting;tick()}).observe(d);});})();
+
+// keep the last three characters of every line run together, so no line ends with a single character
+const tie=(()=>{const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null;
+  const gr=t=>seg?[...seg.segment(t)].map(x=>x.segment):Array.from(t);
+  const punct=/^[\s，。！？、：；）（」「『』…~～!?,.:;\-—★·\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D]+$/u;
+  const wrapEnd=(node,end)=>{const g=gr(node.data.slice(0,end));let k=g.length,n=0;
+    while(k>0&&n<3){k--;if(!punct.test(g[k]))n++}
+    if(n<3||k<3)return;let start=g.slice(0,k).join('').length;while(start>0&&/[A-Za-z0-9'’]/.test(node.data[start-1]))start--;if(/\s/.test(node.data.slice(start,end)))return;
+    const r=document.createRange();r.setStart(node,start);r.setEnd(node,end);const sp=document.createElement('span');sp.className='nw';r.surroundContents(sp)};
+  const run=root=>root.querySelectorAll('p,li,figcaption,address').forEach(el=>{
+    if(el.closest('.mast,.slogan,.count,.bar,.toc,.index,[lang="en"],button,.btn')||el.querySelector('p,li,button,.btn')||el.querySelector('.nw'))return;
+    const nodes=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(n.data.trim())nodes.push(n);if(!nodes.length)return;
+    const last=nodes[nodes.length-1];
+    nodes.forEach(nd=>{const cuts=[];let i=-1;while((i=nd.data.indexOf('\n',i+1))>-1)cuts.push(i);if(nd===last)cuts.push(nd.data.replace(/\s+$/,'').length);
+      for(let c=cuts.length-1;c>=0;c--)wrapEnd(nd,cuts[c])})});
+  run(document);new MutationObserver(()=>run(document.getElementById('qz'))).observe(document.getElementById('qz'),{childList:true});return run})();
 
 // phone: the glass capsule follows the section in view and tucks away while scrolling down
 (()=>{const bar=document.getElementById('bar'),nav=bar.querySelector('.bar__links'),lens=nav.querySelector('.bar__lens');
