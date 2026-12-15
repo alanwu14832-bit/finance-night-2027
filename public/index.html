@@ -117,10 +117,11 @@ p{margin:0}
 .sk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* 召部: four people, the lone figure of the key visual in each frame */
-.chiefs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.6vw,36px);max-width:1080px}
+.chiefs{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.6vw,36px);max-width:1080px}
 .chief__pic,.head-card__pic{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .chief__fig,.head-card__fig{width:20%;fill:var(--ink);opacity:.82}
 .chief__line.is-pending,.head-card__intro.is-pending{font-size:14px}
+.chief{text-align:center}
 .chief__role{margin:14px 0 0;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
 .chief__name{margin:2px 0 0;font-size:clamp(17px,2.2vw,32px);font-weight:900;line-height:1.25}
 .chief__line{margin:10px 0 0;font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
