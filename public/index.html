@@ -42,11 +42,9 @@ p{margin:0}
 .bar__links{display:flex;gap:4px;margin:0 auto}
 .bar__links a{text-decoration:none;padding:10px 12px;font-size:15px}
 .bar__links a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
-.bar__layer{font-size:13px;color:var(--muted);white-space:nowrap}
-.bar.is-deep .bar__layer{color:#8d93a3}
 .bar .btn{padding:9px 16px;font-size:15px}
 .bar.is-deep .btn{background:#eceef4;color:#05060d}
-@media (max-width:760px){.bar__links{display:none}.bar__layer{margin-left:auto}.bar .btn{display:none}}
+@media (max-width:760px){.bar__links{display:none}.bar .btn{margin-left:auto;min-height:44px;padding:8px 14px;font-size:14px}}
 
 /* buttons: ink on paper, with a misregistered amber shadow on hover */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;background:var(--ink);color:#f3f0e8;text-decoration:none;font-family:var(--font);font-weight:700;font-size:17px;border:0;cursor:pointer;
@@ -72,9 +70,9 @@ p{margin:0}
 
 /* front page */
 .mast{display:grid;grid-template-columns:1fr;justify-items:center;gap:0;border-bottom:4px double var(--ink);padding-bottom:12px}
-.mast__en{margin:.35em 0 0;font-size:clamp(20px,2.6vw,38px);font-weight:700;letter-spacing:.32em;margin-right:-.32em;line-height:1}
-.mast__title{font-size:clamp(54px,9.4vw,140px);font-weight:900;letter-spacing:.1em;line-height:1;margin-right:-.1em;text-align:center}
-.mast__title i{display:block;font-style:normal;font-size:.16em;letter-spacing:.6em;font-weight:700;margin-bottom:.4em}
+.mast__en{margin:.3em 0 0;font-size:clamp(19px,2.15vw,31px);font-weight:500;letter-spacing:.015em;line-height:1.4}
+.mast__title{font-size:clamp(46px,9.4vw,140px);font-weight:900;letter-spacing:.035em;line-height:1;margin-right:-.035em;text-align:center}
+.mast__title i{display:block;font-style:normal;font-size:max(12px,.16em);letter-spacing:.6em;font-weight:700;margin-bottom:.4em}
 .front{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:36px}
 .front__lead{border-right:1px solid var(--ink);padding-right:clamp(24px,4vw,56px)}
 .kicker{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
@@ -104,6 +102,9 @@ p{margin:0}
 .lead-photo figcaption{margin-top:10px;font-size:17px;font-weight:900;line-height:1.4}
 .together__head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .together h2{font-size:clamp(34px,4.6vw,64px)}
+.together__link{text-decoration:none}
+.together__link:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.12em;text-decoration-thickness:.06em}
+.front__lead > .front__hint{margin-top:10px;font-size:16px;color:var(--muted)}
 .together .ht{margin-top:28px}
 
 /* photographs in full colour */
@@ -119,13 +120,18 @@ p{margin:0}
 .chiefs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.6vw,36px);max-width:1080px}
 .chief__pic,.head-card__pic{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .chief__fig,.head-card__fig{width:20%;fill:var(--ink);opacity:.82}
+.chief__line.is-pending,.head-card__intro.is-pending{font-size:14px}
 .chief__role{margin:14px 0 0;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
 .chief__name{margin:2px 0 0;font-size:clamp(17px,2.2vw,32px);font-weight:900;line-height:1.25}
-.chief__line{margin:6px 0 0;font-size:clamp(13px,1.2vw,17px);line-height:1.6}
+.chief__line{margin:10px 0 0;font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
 /* department heads: photograph and a short self-introduction before the department's photographs */
-.heads{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.head-card__name{margin:8px 0 0;font-size:16px;font-weight:900;line-height:1.3}
-.head-card__intro{margin:2px 0 0;font-size:13.5px;line-height:1.55}
+/* each head: a small square photograph, then the name and their own words */
+.heads{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+.head-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.head-card__pic{width:84px;grid-row:1 / span 2}
+.head-card__name,.head-card__intro{grid-column:2}
+.head-card__name{margin:0;font-size:17px;font-weight:900;line-height:1.3}
+.head-card__intro{margin:4px 0 0;font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
 .is-pending{color:var(--muted)}
 /* layer 3: departments */
 .index{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:26px;font-size:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
@@ -220,10 +226,10 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   .actionbar.is-hidden{transform:translateY(110%)}
   body{padding-bottom:76px}
   .front{grid-template-columns:1fr}
-  .chief__role{margin-top:8px;font-size:11px;letter-spacing:.1em}
-  .heads{gap:14px}
-  .head-card__name{font-size:14px}
-  .head-card__intro{font-size:12px}
+  .chiefs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+  .chief__line{font-size:14px;line-height:1.7}
+  .head-card{grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .head-card__pic{width:72px}
   .front__lead{border-right:0;padding-right:0;border-bottom:1px solid var(--ink);padding-bottom:32px}
   .depts{grid-template-columns:1fr}
   .dept,.dept:nth-child(odd),.dept:nth-child(even){border-right:0;padding-left:0;padding-right:0}
@@ -240,15 +246,14 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 <header class="bar" id="bar">
   <a class="bar__logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="21" height="21"/><rect x="6" y="5.6" width="12.4" height="12.4" transform="rotate(-4 12 12)"/><circle cx="12.2" cy="11.8" r="1.6" fill="#c9772b" stroke="none"/></svg>財金之夜</a>
   <nav class="bar__links" aria-label="主選單">
-    <a href="#chiefs">召部</a><a href="#teams">部門</a><a href="#stage">去年</a><a href="#quiz">測驗</a>
+    <a href="#chiefs">召部</a><a href="#teams">部門</a><a href="#stage">去年</a><a href="#quiz">小測驗</a>
   </nav>
-  <span class="bar__layer" id="layer" aria-hidden="true">頭版</span>
   <a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
 </header>
 <main id="top">
   <section class="sheet" data-layer="1" data-name="頭版" id="front" aria-labelledby="hero-h">
     <div class="mast">
-      <p class="mast__title" aria-hidden="true"><i>工人招募特刊</i>財金之夜</p>
+      <p class="mast__title" aria-hidden="true"><i>工人招募</i>2027財金之夜</p>
       <p class="mast__en" lang="en">Finception</p>
     </div>
     <div class="front">
@@ -258,6 +263,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
         <p class="slogan" lang="en">We want <em>you!</em></p>
         <h1 id="hero-h"><span class="nb">2027 財金之夜</span> <span class="nb">工人招募</span></h1>
         <p>May, 2027 活大怡仁堂<br>場務 美宣 影像 企劃</p>
+        <p class="front__hint">往下滑更了解各部門跟部長們！</p>
         <div class="btns"><a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
       <aside>
@@ -280,8 +286,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
     </div>
     <div class="together" id="together">
       <div class="together__head">
-        <h2 id="close-h"><span class="nb">五月的大合照，</span><span class="nb">留個位置給你。</span></h2>
-        <a class="btn btn--line js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <h2 id="close-h" lang="en"><a class="together__link js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">We want you in this photo this year!</a></h2>
       </div>
       <div class="ht ht--whole close__media" data-fade data-sk="photo"><img src="assets/img/photo-r5.webp" srcset="assets/img/photo-r5-500.webp 500w, assets/img/photo-r5-960.webp 960w, assets/img/photo-r5.webp 1280w" sizes="100vw" alt="2026 財金之夜全體在怡仁堂舞台上的大合照" loading="lazy" decoding="async" width="1280" height="853"></div>
     </div>
@@ -289,32 +294,33 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 
   <section class="sheet" data-layer="2" data-name="召部" id="chiefs" aria-labelledby="chiefs-h">
     <div class="head"><div class="row"><b>召部</b></div>
-      <h2 id="chiefs-h">召部。</h2>
-      <p>一位總召、兩位副召、一位舞台總監。</p></div>
+      <h2 id="chiefs-h">召部。</h2></div>
     <ul class="chiefs">
         <li class="chief">
           <div class="chief__pic" data-sk="box"><svg class="chief__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div>
           <p class="chief__role">總召</p>
           <p class="chief__name">吳藹倫</p>
-          <p class="chief__line">統籌整場之夜。</p>
+          <p class="chief__line">20歲/系烤總召/雙子座但是沒看到雙子座流星雨/有XM-5但在想要換A7V還是買新鏡頭/學號是B13但是命運多舛所以現在是財金二/工管財金系棒三壘手（地位不保）/電吉他稀有財，會狗叫接太多但會乖乖練完/超愛溫蒂漫步，專場會到/吉伊卡哇最喜歡烏薩琪，因為真的太憨</p>
         </li>
         <li class="chief">
           <div class="chief__pic" data-sk="box"><svg class="chief__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div>
           <p class="chief__role">副召</p>
           <p class="chief__name">陳佳怡</p>
-          <p class="chief__line">和總召一起統籌。</p>
+          <p class="chief__line">陳佳怡/財金二/財金之夜副召/喜歡唱歌彈吉他聽團睡覺貓咪抹茶吉伊卡哇用銷魂的聲音唱新月的副歌/大家一起來辦出超猛之夜吧！</p>
         </li>
         <li class="chief">
           <div class="chief__pic" data-sk="box"><svg class="chief__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div>
           <p class="chief__role">副召</p>
           <p class="chief__name">黃張傑</p>
-          <p class="chief__line">和總召一起統籌。</p>
+          <p class="chief__line">嗨嗨我是這屆副召之一黃張傑
+一年一度的財金之夜絕對會是你們夢寐以求的舞台🔥
+希望屆時可以看到各位在舞台上閃耀的樣子唷✨</p>
         </li>
         <li class="chief">
           <div class="chief__pic" data-sk="box"><svg class="chief__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div>
           <p class="chief__role">舞台總監</p>
           <p class="chief__name">許藝勳</p>
-          <p class="chief__line">演出當天調度整個舞台。</p>
+          <p class="chief__line is-pending">自介待補</p>
         </li>
     </ul>
   </section>
@@ -327,7 +333,10 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       <article class="dept" id="d-stage">
         <h3>場務部</h3>
         <p class="dept__heads">部長</p>
-        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">劉品辰</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳奎佑</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">張嘉晏</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">劉品辰</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳奎佑</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">張嘉晏</p><p class="head-card__intro">剛上大一時對未來感到迷茫
+但老師說文組也能進台積電
+當時雖然覺得很唬爛但還是沒有轉系
+現在才發現裡面真的有711</p></li></ul>
         <p class="dept__line">場務部在之夜前通常不會有什麼工作，但是卻是之夜當天要順利進行最不可或缺的角色！
 之夜當天從搬器材、播舞台視覺到門控，現場的事都是場務在跑，音控燈控也要幫忙。最後還可以認識部長們（財金三帥）</p>
         <div class="deck" data-deck><img class="deck__img" src="assets/img/photo-d12.webp" srcset="assets/img/photo-d12-500.webp 500w, assets/img/photo-d12-960.webp 960w, assets/img/photo-d12.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="場務部在拱廊下一起握拳合照" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img deck__img--tall" src="assets/img/photo-r7.webp" srcset="assets/img/photo-r7-500.webp 500w, assets/img/photo-r7-960.webp 960w, assets/img/photo-r7.webp 853w" sizes="(max-width: 639px) 100vw, 50vw" alt="三位場務坐在後台樓梯下比 YA" loading="lazy" decoding="async" width="853" height="1280"><div class="deck__dots"><button type="button" class="deck__dot" aria-label="第 1 張，共 2 張" aria-current="true"><span></span></button><button type="button" class="deck__dot" aria-label="第 2 張，共 2 張"><span></span></button></div></div>
@@ -339,7 +348,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       <article class="dept" id="d-art">
         <h3>美宣部</h3>
         <p class="dept__heads">部長</p>
-        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳品璇</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">王芷嫻</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">吳妍箴</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳品璇</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">王芷嫻</p><p class="head-card__intro">如果要在幼幼台出道 我要叫做吉娃娃姊姊</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">吳妍箴</p><p class="head-card__intro">大家好！我是財金二吳妍箴，喜歡畫畫、旅行，綽號是倉鼠、吳三歲（因為長相和個性都很幼稚ㅋㅋ）</p></li></ul>
         <p class="dept__line">美宣部負責撐起之夜整場活動的視覺設計，從一開始的主視覺、社群帳號經營、文案編撰、文宣品設計跟製作。
 還有整場之夜的舞台視覺和簡報，都由你們設計！
 今年之夜我們想透過更多元的舞台設計讓觀眾可以獲得更上一層樓的視覺饗宴，所以如果你對於舞台設計有興趣，或是平常穿梭於各大音樂祭/舞團表演之間，我們也歡迎你的加入！</p>
@@ -352,7 +361,8 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       <article class="dept" id="d-film">
         <h3>影像部</h3>
         <p class="dept__heads">部長</p>
-        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">魏瑞萱</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳芝新</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">魏瑞萱</p><p class="head-card__intro">嗨我是影像部的部長魏瑞萱，很外向也自認為很好相處哈哈，影像部最主要的工作就是活動當天負責拍攝～～loading不重，推推！當然有相機就再好不過了！！</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳芝新</p><p class="head-card__intro">嗨嗨我是影像部長陳芝新，喜歡在各種活動幫大家拍好看照片，興趣是煮飯唱歌彈吉他跑步～😽
+影像部的工作主要是事前的封面照還有之夜當天的拍攝，對於攝影有經驗or興趣的學弟妹都很歡迎加入我們～～🤩🫵</p></li></ul>
         <p class="dept__line">影像部負責從一開始的團照拍攝、協助宣傳片拍攝及剪輯、到最後之夜當天幫各位表演者拍攝。如果你平常喜歡幫大家出片，又或是想要挑戰在高 ISO、低曝光、舞台燈隨時直噴感光元件的環境裡，幫大家出片，都歡迎你的加入！</p>
         <div class="deck" data-deck><img class="deck__img" src="assets/img/photo-d15.webp" srcset="assets/img/photo-d15-500.webp 500w, assets/img/photo-d15-960.webp 960w, assets/img/photo-d15.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="影像部同學拿相機，替一排戴墨鏡的同學拍照" loading="lazy" decoding="async" width="1280" height="853"><img class="deck__img" src="assets/img/photo-d16.webp" srcset="assets/img/photo-d16-500.webp 500w, assets/img/photo-d16-960.webp 960w, assets/img/photo-d16.webp 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="影像部在紅磚牆前合照" loading="lazy" decoding="async" width="1280" height="853"><div class="deck__dots"><button type="button" class="deck__dot" aria-label="第 1 張，共 2 張" aria-current="true"><span></span></button><button type="button" class="deck__dot" aria-label="第 2 張，共 2 張"><span></span></button></div></div>
         <div class="dept__cols">
@@ -363,7 +373,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       <article class="dept" id="d-plan">
         <h3>企劃部</h3>
         <p class="dept__heads">部長</p>
-        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳冠霖</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">嚴佩榆</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳義臻</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">王品心</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
+        <ul class="heads"><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳冠霖</p><p class="head-card__intro is-pending">自介待補</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">嚴佩榆</p><p class="head-card__intro">嗨嗨大家～我是企劃部長嚴佩榆！平常喜歡出去玩、跑咖咖還有跟朋友一起拍好笑的影片😝😝搞宣傳片也是老熟了（詳情見去年小尾牙…）歡迎可愛有趣的學弟妹加企劃部！我們一起弄出最強最炸的之夜影片🔥🩵（ㄟ然後我覺得企劃最爽的是可以寫沒人想演的內容丟給同學演💥😝）</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">陳義臻</p><p class="head-card__intro">去年財金之夜串劇演超爽所以今年在這裡again，歡迎學弟妹一起來創造史上最出色炸裂強大牛逼一百分世界霹靂宇宙無敵大串劇！！！</p></li><li class="head-card"><div class="head-card__pic" data-sk="box"><svg class="head-card__fig" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l1 22h-3l-1 22h-3l-1-20-1 20H5L4 36H1z"/></svg></div><p class="head-card__name">王品心</p><p class="head-card__intro is-pending">自介待補</p></li></ul>
         <p class="dept__line">如果你平常喜歡滑reels滑到凌晨、快要Final就會覺得手機特別好玩、平常幹話講不停。又或是你是人群中的開心果，喜歡表演。This is exactly the place for you!
 
 企劃部簡單來說做兩件事情：
