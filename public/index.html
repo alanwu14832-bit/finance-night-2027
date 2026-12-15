@@ -44,13 +44,30 @@ p{margin:0}
 .bar__links a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
 .bar .btn{padding:9px 16px;font-size:15px}
 .bar.is-deep .btn{background:#eceef4;color:#05060d}
-@media (max-width:760px){:root{--navh:104px}
-  .bar{flex-wrap:wrap;align-content:center;gap:0 12px;padding-top:6px;padding-bottom:4px}
-  .bar__logo{height:48px}
+.bar__lens{display:none}
+/* phone: the section links float under the bar as a capsule of frosted glass; a lens slides to the section you are in,
+   and the capsule tucks away while you scroll down and comes back when you scroll up */
+@media (max-width:760px){
+  .bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bar-bg,#e7e3d7)}
   .bar .btn{margin-left:auto;min-height:44px;padding:8px 14px;font-size:14px}
-  .bar__links{order:3;flex:0 0 100%;margin:0;justify-content:space-between;gap:0}
-  .bar__links a{min-height:44px;display:flex;align-items:center;padding:0 10px;font-size:15px}
-  .bar__links a:first-child{padding-left:0}.bar__links a:last-child{padding-right:0}}
+  .bar__links{position:absolute;left:50%;top:calc(100% + 10px);margin:0;gap:0;padding:4px;border-radius:999px;transform:translateX(-50%);
+    background:rgba(255,253,246,.34);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(20,18,15,.06),0 10px 28px rgba(20,18,15,.16),0 1px 3px rgba(20,18,15,.08);
+    transition:transform .5s cubic-bezier(.2,.9,.25,1.12),opacity .35s ease,background .5s,border-color .5s;animation:glass-in .7s cubic-bezier(.2,.9,.25,1.12) backwards .15s}
+  .bar__links a{position:relative;z-index:1;min-height:44px;display:flex;align-items:center;padding:0 15px;border-radius:999px;font-size:15px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .bar__links a:hover{text-decoration:none}
+  .bar__links a[aria-current="true"]{font-weight:900}
+  .bar__lens{display:block;position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;opacity:0;
+    background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(20,18,15,.05),0 2px 10px rgba(20,18,15,.14);
+    transition:transform .55s cubic-bezier(.2,.9,.25,1.15),width .55s cubic-bezier(.2,.9,.25,1.15),opacity .3s}
+  .bar.is-tucked .bar__links{transform:translate(-50%,-14px) scale(.86);opacity:0;pointer-events:none}
+  .bar.is-deep .bar__links{background:rgba(24,26,38,.42);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 28px rgba(0,0,0,.45)}
+  .bar.is-deep .bar__lens{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  html{scroll-padding-top:calc(var(--navh) + 74px)}
+}
+@keyframes glass-in{from{opacity:0;transform:translate(-50%,-10px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bar__links,.bar__lens{animation:none!important;transition:none!important}}
 
 /* buttons: ink on paper, with a misregistered amber shadow on hover */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;background:var(--ink);color:#f3f0e8;text-decoration:none;font-family:var(--font);font-weight:700;font-size:17px;border:0;cursor:pointer;
@@ -230,7 +247,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 
 @media (max-width:760px){
   .lead-photo{display:block;margin-bottom:16px}
-  #front{padding-top:calc(var(--navh) + 18px)}
+  #front{padding-top:calc(var(--navh) + 76px)}
   .lead-photo figcaption{margin-top:6px}
   .front__lead .kicker + .slogan{margin-top:10px}
   .together{display:none}
@@ -258,7 +275,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 <header class="bar" id="bar">
   <a class="bar__logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="21" height="21"/><rect x="6" y="5.6" width="12.4" height="12.4" transform="rotate(-4 12 12)"/><circle cx="12.2" cy="11.8" r="1.6" fill="#c9772b" stroke="none"/></svg>財金之夜</a>
   <nav class="bar__links" aria-label="主選單">
-    <a href="#chiefs">召部</a><a href="#teams">部門</a><a href="#stage">去年</a><a href="#quiz">小測驗</a>
+    <a href="#chiefs">召部</a><a href="#teams">部門</a><a href="#stage">去年</a><a href="#quiz">小測驗</a><span class="bar__lens" aria-hidden="true"></span>
   </nav>
   <a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
 </header>
@@ -271,11 +288,11 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
     <div class="front">
       <div class="front__lead">
         <figure class="lead-photo"><img src="assets/img/photo-r5.webp" srcset="assets/img/photo-r5-500.webp 500w, assets/img/photo-r5-960.webp 960w, assets/img/photo-r5.webp 1280w" sizes="100vw" alt="2026 財金之夜全體在怡仁堂舞台上的大合照" loading="lazy" fetchpriority="high" decoding="async" width="1280" height="853"><figcaption lang="en"><a class="together__link js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">We want you in this photo this year!</a></figcaption></figure>
-        <p class="kicker">招工中，12/14 到 1/3</p>
+        <p class="kicker">招工中，12/15 到 1/3</p>
         <p class="slogan" lang="en">We want <em>you!</em></p>
         <h1 id="hero-h"><span class="nb">2027 財金之夜</span> <span class="nb">工人招募</span></h1>
-        <p>May, 2027 活大怡仁堂</p>
-        <p class="front__hint">往下滑更了解各部門跟部長們！</p>
+        <p>May, 2027 &nbsp;活大怡仁堂</p>
+        <p class="front__hint">往下滑更了解各部門跟部長們！</p><p class="front__hint">期待跟大家一起辦出最強之夜！</p>
         <div class="btns"><a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
       <aside>
@@ -289,7 +306,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
           <ol>
             <li><a href="#chiefs"><b>召部</b></a></li>
             <li><a href="#teams"><b>部門介紹</b></a></li>
-            <li><a href="#stage"><b>去年的之夜</b></a></li>
+            <li><a href="#stage"><b>去年之夜</b></a></li>
             <li><a href="#quiz"><b>五題測驗</b></a></li>
             <li><a href="#contact"><b>報名</b></a></li>
           </ol>
@@ -298,7 +315,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
     </div>
     <div class="together" id="together">
       <div class="together__head">
-        <h2 id="close-h" lang="en"><a class="together__link js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">We want you in this photo this year!</a></h2>
+        <h2 id="close-h" lang="en"><a class="together__link js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">We want you in this photo this year!</a></h2><p><br></p><p><br></p>
       </div>
       <div class="ht ht--whole close__media" data-fade data-sk="photo"><img src="assets/img/photo-r5.webp" srcset="assets/img/photo-r5-500.webp 500w, assets/img/photo-r5-960.webp 960w, assets/img/photo-r5.webp 1280w" sizes="100vw" alt="2026 財金之夜全體在怡仁堂舞台上的大合照" loading="lazy" decoding="async" width="1280" height="853"></div>
     </div>
@@ -312,7 +329,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
           <div class="chief__pic" data-sk="box"><img src="assets/img/head-03.webp" alt="吳藹倫" loading="lazy" decoding="async" width="480" height="640"></div>
           <p class="chief__role">總召</p>
           <p class="chief__name">吳藹倫</p>
-          <p class="chief__line">20歲/系烤總召/雙子座但是沒看到雙子座流星雨/有XM-5但在想要換A7V還是買新鏡頭/學號是B13但是命運多舛所以現在是財金二/工管財金系棒三壘手（地位不保）/電吉他稀有財，會狗叫接太多但會乖乖練完/超愛溫蒂漫步，專場會到/吉伊卡哇最喜歡烏薩琪，因為真的太憨</p>
+          <p class="chief__line">系烤總召/雙子座但沒看到雙子座流星雨/有XM-5但在想要換A7V還是買新鏡頭/學號是B13但命運多舛所以現在是財金二/工管財金系棒三壘手（地位不保）/電吉他稀有財，會狗叫接太多但會乖乖練完/超愛溫蒂漫步，專場會到/吉伊卡哇最喜歡烏薩琪，因為真的太憨</p>
         </li>
         <li class="chief">
           <div class="chief__pic" data-sk="box"><img src="assets/img/head-08.webp" alt="陳佳怡" loading="lazy" decoding="async" width="480" height="640"></div>
@@ -494,6 +511,16 @@ render();
     dots.forEach((b,k)=>b.addEventListener('click',()=>{stopped=true;clearTimeout(t);show(k)}));
     new IntersectionObserver(es=>{seen=es[0].isIntersecting;tick()}).observe(d);});})();
 
+// phone: the glass capsule follows the section in view and tucks away while scrolling down
+(()=>{const bar=document.getElementById('bar'),nav=bar.querySelector('.bar__links'),lens=nav.querySelector('.bar__lens');
+  const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const place=a=>{if(!a){lens.style.opacity=0;return}lens.style.opacity=1;lens.style.width=a.offsetWidth+'px';lens.style.transform='translateX('+a.offsetLeft+'px)'};
+  let cur=null;const set=a=>{if(a===cur)return;cur=a;links.forEach(l=>l.setAttribute('aria-current',l===a?'true':'false'));place(a)};
+  const pick=()=>{const y=innerHeight*.35;let hit=null;secs.forEach((s,k)=>{if(!s)return;const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)hit=links[k]});set(hit)};
+  let last=scrollY,raf=0,hold=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,d=y-last;
+    if(Math.abs(d)>6){if(Date.now()>hold)bar.classList.toggle('is-tucked',d>0&&y>innerHeight*.6);last=y}pick()})},{passive:true});
+  links.forEach(a=>a.addEventListener('click',()=>{hold=Date.now()+1500;bar.classList.remove('is-tucked');set(a)}));
+  addEventListener('resize',()=>place(cur));pick();})();
 
 </script>
 <script type="module" src="assets/c/sheets.js"></script>
