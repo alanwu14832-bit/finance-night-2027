@@ -172,6 +172,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 .quiz__opt:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .quiz__opt:hover::before{background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}
 .quiz__res p{margin-bottom:12px}
+.quiz__line{white-space:pre-line}
 .quiz__res .btns{margin-top:18px}
 .quiz .btn--secondary{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 
@@ -411,7 +412,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 </footer>
 <nav class="actionbar" id="actionbar" aria-label="快速報名"><a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a></nav>
 <script type="module">
-const depts=[{"k": "stage", "n": "場務", "line": "之夜當天從搬器材、播舞台視覺到門控，現場的事都是場務在跑，音控燈控也要幫忙。"}, {"k": "art", "n": "美宣", "line": "最最最重要的是：整場之夜的舞台視覺和簡報，都由你們設計。主視覺、海報、手冊和社群帳號也是。"}, {"k": "film", "n": "影像", "line": "在高 ISO、低曝光、舞台燈隨時直噴感光元件的環境裡，幫大家出片。今年還要拍串場影片預錄和樂團示意影片。"}, {"k": "plan", "n": "企劃", "line": "平常就是班上的開心果、不怕上台？還是超級 Brain rot，最新的 Reels 梗都知道？宣傳片和串劇等你來寫。"}];
+const depts=[{"k":"stage","n":"場務","line":"場務部再之夜前通常不會有什麼工作，但是卻是之夜當天要順利進行最不可或缺的角色！\n之夜當天從搬器材、播舞台視覺到門控，現場的事都是場務在跑，音控燈控也要幫忙。最後\n\n還可以認識部長們（財金三帥）"},{"k":"art","n":"美宣","line":"美宣部負責撐起之夜整場活動的視覺設計，從一開始的主視覺、社群帳號經營、文案編撰、文宣品設計跟製作。\n還有整場之夜的舞台視覺和簡報，都由你們設計！\n今年之夜我們想透過更多元的舞台設計讓觀眾可以獲得更上一層樓的視覺饗宴，所以如果你對於舞台設計有興趣，或是平常穿梭於各大音樂祭/舞團表演之間，我們也歡迎你的加入！"},{"k":"film","n":"影像","line":"影像部負責從一開始的團照拍攝、協助宣傳片拍攝及剪輯、到最後之夜當天幫各位表演者拍攝。如果你平常喜歡幫大家出片，又或是想要挑戰在高 ISO、低曝光、舞台燈隨時直噴感光元件的環境裡，幫大家出片。都歡迎你的加入！"},{"k":"plan","n":"企劃","line":"如果你平常喜歡滑reels滑到凌晨、快要Final就會覺得手機特別好玩、平常幹話講不停。又或是你是人群中的開心果，喜歡表演。This is exactly the place for you!\n\n企劃部簡單來說做兩件事情：\n第一個是宣傳片的腳本撰寫跟拍攝。在這邊你可以把你平常看的各種Brain rot 爛片用在宣傳上，或是身歷其境成為各種爛片的主角！（想紅這邊請，夠強流量會爆）無論你是有經驗或是想嘗試，我們都歡迎你！\n第二個則是之夜當天的串劇，在這邊，你可以得到財金周星馳陳義臻的親自教導，從一開始串劇腳本的撰寫、串劇影片拍攝、再到之夜當天串劇的表演！ 這邊也完全可以運用到你們平常嚴肅學習的各種爛梗，融入劇本之後把你們的故事展現在之夜舞台上！"}];
 // the countdown in the hero's float card
 const dl=new Date(2027,0,3,23,59,59);
 const cds=[...document.querySelectorAll('[data-countdown-days]')];
@@ -422,8 +423,8 @@ const qs=[
   {q:'週末空下來，你最可能在做什麼？',o:[['滑 Reels 滑到停不下來，還會轉給朋友','plan'],['逛展、收藏好看的設計','art'],['帶相機出門到處拍','film'],['幫朋友張羅活動、跑腿打點','stage']]},
   {q:'分組報告時，你通常負責什麼？',o:[['想梗、上台報告','plan'],['做簡報的版面','art'],['剪報告用的影片','film'],['確認設備、播簡報、控時間','stage']]},
   {q:'哪一刻最讓你有成就感？',o:[['大家被你寫的橋段笑翻','plan'],['你的設計出現在整個舞台上','art'],['拍到一張很滿意的照片','film'],['整場活動順順跑完、零失誤','stage']]},
-  {q:'朋友最常怎麼形容你？',o:[['開心果','plan'],['很有品味','art'],['走到哪拍到哪','film'],['超可靠，臨危不亂','stage']]},
-  {q:'這學期最想學會什麼？',o:[['寫腳本、上台表演','plan'],['設計和 AI 生圖','art'],['拍照、拍片、剪片','film'],['舞台、音控、燈控怎麼運作','stage']]}
+  {q:'朋友最常怎麼形容你？',o:[['開心果（🍬）','plan'],['很有品味','art'],['出片','film'],['超可靠，臨危不亂','stage']]},
+  {q:'想做啥',o:[['寫腳本、想梗、上台耍憨','plan'],['設計主視覺、文宣品、管理社群帳號','art'],['拍照、拍片、剪片','film'],['舞台、音控、燈控','stage']]}
 ];
 const qz=document.getElementById('qz');let qi=0,sc={};
 function render(){
@@ -432,7 +433,7 @@ function render(){
     qz.innerHTML=`<p class="quiz__count">第 ${qi+1} 題，共 ${qs.length} 題</p><h3 class="quiz__q">${q.q}</h3><ul class="quiz__opts">${q.o.map(o=>`<li><button class="btn btn--secondary quiz__opt" type="button" data-k="${o[1]}">${o[0]}</button></li>`).join('')}</ul>`;
   } else {
     const rk=[...depts].sort((a,b)=>(sc[b.k]||0)-(sc[a.k]||0)),best=rk[0],sec=rk[1];
-    qz.innerHTML=`<div class="quiz__res"><p class="quiz__count">最適合你的是</p><h3 class="quiz__q">${best.n}部</h3><p>${best.line}</p><p>第二志願可以考慮${sec.n}部。</p><div class="btns"><a class="btn btn--secondary" href="#d-${best.k}">看${best.n}部會學到什麼</a><button class="btn btn--secondary" type="button" data-redo>重新測一次</button></div></div>`;
+    qz.innerHTML=`<div class="quiz__res"><p class="quiz__count">最適合你的是</p><h3 class="quiz__q">${best.n}部</h3><p class="quiz__line">${best.line}</p><p>第二志願可以考慮${sec.n}部。</p><div class="btns"><a class="btn btn--secondary" href="#d-${best.k}">看${best.n}部會學到什麼</a><button class="btn btn--secondary" type="button" data-redo>重新測一次</button></div></div>`;
   }
 }
 qz.addEventListener('click',e=>{
