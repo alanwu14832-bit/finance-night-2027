@@ -71,9 +71,8 @@ p{margin:0}
 .head p{margin-top:16px;font-size:19px;color:var(--muted)}
 
 /* front page */
-.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;border-bottom:4px double var(--ink);padding-bottom:12px}
-.mast__side{font-size:14px;line-height:1.6}
-.mast__side:last-child{text-align:right}
+.mast{display:grid;grid-template-columns:1fr;justify-items:center;gap:0;border-bottom:4px double var(--ink);padding-bottom:12px}
+.mast__en{margin:.35em 0 0;font-size:clamp(20px,2.6vw,38px);font-weight:700;letter-spacing:.32em;margin-right:-.32em;line-height:1}
 .mast__title{font-size:clamp(54px,9.4vw,140px);font-weight:900;letter-spacing:.1em;line-height:1;margin-right:-.1em;text-align:center}
 .mast__title i{display:block;font-style:normal;font-size:.16em;letter-spacing:.6em;font-weight:700;margin-bottom:.4em}
 .front{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);margin-top:36px}
@@ -219,7 +218,6 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   .actionbar .btn{width:100%;justify-content:center}
   .actionbar.is-hidden{transform:translateY(110%)}
   body{padding-bottom:76px}
-  .mast{grid-template-columns:1fr}.mast__side,.mast__side:last-child{text-align:center}.mast__side:first-child{order:2}
   .front{grid-template-columns:1fr}
   .chief__role{margin-top:8px;font-size:11px;letter-spacing:.1em}
   .heads{gap:14px}
@@ -249,9 +247,8 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 <main id="top">
   <section class="sheet" data-layer="1" data-name="頭版" id="front" aria-labelledby="hero-h">
     <div class="mast">
-      <p class="mast__side" aria-hidden="true"></p>
       <p class="mast__title" aria-hidden="true"><i>工人招募特刊</i>財金之夜</p>
-      <p class="mast__side">第 2027 號</p>
+      <p class="mast__en" lang="en">Finception</p>
     </div>
     <div class="front">
       <div class="front__lead">
