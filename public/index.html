@@ -156,6 +156,7 @@ p{margin:0}
 .chief{text-align:center}
 .chief__role{margin:14px 0 0;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
 .chief__name{margin:2px 0 0;font-size:clamp(17px,2.2vw,32px);font-weight:900;line-height:1.25}
+.quiz__t{min-width:0}
 .chief__line{margin:10px 0 0;font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
 /* department heads: photograph, name and their own words, centred in one row */
 .heads{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 28px}
@@ -165,7 +166,8 @@ p{margin:0}
 .head-card__intro{margin:6px 0 0;font-size:14px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
 .is-pending{color:var(--muted)}
 .nw{white-space:nowrap}
-p,li,figcaption,address{text-wrap:pretty}
+/* lines run the full width of their column (Safari's "pretty" wrapping shortened them); the script keeps the last characters together */
+p,li,figcaption,address{text-wrap:wrap}
 /* layer 3: the department switcher is a glass capsule that stays in view while you read the departments */
 .index{position:sticky;top:calc(var(--navh) + 4px);z-index:20;display:flex;width:max-content;max-width:100%;margin:28px auto 0;padding:4px;gap:0;border-radius:999px;
   background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);
@@ -586,7 +588,7 @@ const qz=document.getElementById('qz');let qi=0,sc={};
 function render(){
   if(qi<qs.length){
     const q=qs[qi];
-    qz.innerHTML=`<div class="quiz__bar" aria-hidden="true"><i style="--a:${qi/qs.length};--b:${(qi+1)/qs.length}"></i></div><div class="quiz__step"><p class="quiz__count">第 ${qi+1} 題，共 ${qs.length} 題</p><h3 class="quiz__q">${q.q}</h3><ul class="quiz__opts">${q.o.map(o=>`<li><button class="btn btn--secondary quiz__opt" type="button" data-k="${o[1]}">${o[0]}</button></li>`).join('')}</ul></div>`;
+    qz.innerHTML=`<div class="quiz__bar" aria-hidden="true"><i style="--a:${qi/qs.length};--b:${(qi+1)/qs.length}"></i></div><div class="quiz__step"><p class="quiz__count">第 ${qi+1} 題，共 ${qs.length} 題</p><h3 class="quiz__q">${q.q}</h3><ul class="quiz__opts">${q.o.map(o=>`<li><button class="btn btn--secondary quiz__opt" type="button" data-k="${o[1]}"><span class="quiz__t">${o[0]}</span></button></li>`).join('')}</ul></div>`;
   } else {
     const rk=[...depts].sort((a,b)=>(sc[b.k]||0)-(sc[a.k]||0)),best=rk[0],sec=rk[1];
     qz.innerHTML=`<div class="quiz__res"><p class="quiz__count">最適合你的是</p><h3 class="quiz__q">${best.n}部</h3><p class="quiz__line">${best.line}</p><p>第二志願可以考慮${sec.n}部。</p><div class="btns"><a class="btn btn--secondary" href="#d-${best.k}">看${best.n}部會學到什麼</a><button class="btn btn--secondary" type="button" data-redo>重新測一次</button></div></div>`;
@@ -660,14 +662,14 @@ const tie=(()=>{const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Han
   const punct=/^[\s，。！？、：；）（」「『』…~～!?,.:;\-—★·\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D]+$/u;
   const wrapEnd=(node,end)=>{const g=gr(node.data.slice(0,end));let k=g.length,n=0;
     while(k>0&&n<3){k--;if(!punct.test(g[k]))n++}
-    if(n<3||k<3)return;let start=g.slice(0,k).join('').length;while(start>0&&/[A-Za-z0-9'’]/.test(node.data[start-1]))start--;if(/\s/.test(node.data.slice(start,end)))return;
+    if(n<3||k<3)return;let start=g.slice(0,k).join('').length;while(start>0&&/[A-Za-z0-9'’]/.test(node.data[start-1]))start--;if(end-start>12)return;
     const r=document.createRange();r.setStart(node,start);r.setEnd(node,end);const sp=document.createElement('span');sp.className='nw';r.surroundContents(sp)};
-  const run=root=>root.querySelectorAll('p,li,figcaption,address').forEach(el=>{
-    if(el.closest('.mast,.slogan,.count,.bar,.toc,.index,[lang="en"],button,.btn')||el.querySelector('p,li,button,.btn')||el.querySelector('.nw'))return;
+  const run=root=>root.querySelectorAll('p,li,figcaption,address,.quiz__t').forEach(el=>{
+    if(!el.matches('.quiz__t')&&el.closest('.mast,.slogan,.count,.bar,.toc,.index,[lang="en"],button,.btn')||el.querySelector('p,li,button,.btn')||el.querySelector('.nw'))return;
     const nodes=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(n.data.trim())nodes.push(n);if(!nodes.length)return;
     const last=nodes[nodes.length-1];
     nodes.forEach(nd=>{const cuts=[];let i=-1;while((i=nd.data.indexOf('\n',i+1))>-1)cuts.push(i);if(nd===last)cuts.push(nd.data.replace(/\s+$/,'').length);
-      for(let c=cuts.length-1;c>=0;c--)wrapEnd(nd,cuts[c])})});
+      const len=nd.data.replace(/\s+$/,'').length;[...new Set(cuts)].filter(c=>c<=len).sort((x,y)=>y-x).forEach(c=>{try{wrapEnd(nd,c)}catch(e){}})})});
   run(document);new MutationObserver(()=>run(document.getElementById('qz'))).observe(document.getElementById('qz'),{childList:true});return run})();
 
 // the bar's lens follows the section in view; the bar (desktop) or its link capsule (phone) tucks away while scrolling down
