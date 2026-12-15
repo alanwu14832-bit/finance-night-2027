@@ -213,18 +213,12 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   html.fx-fade [data-fade]{opacity:1;transform:none;transition:none}
 }
 
-/* the phone's sign-up bar */
-.actionbar{display:none}
 @media (max-width:760px){
   .lead-photo{display:block;margin-bottom:16px}
   #front{padding-top:calc(var(--navh) + 18px)}
   .lead-photo figcaption{margin-top:6px}
   .front__lead .kicker + .slogan{margin-top:10px}
   .together{display:none}
-  .actionbar{display:block;position:fixed;inset:auto 0 0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,#e7e3d7 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--ink);transition:transform .4s}
-  .actionbar .btn{width:100%;justify-content:center}
-  .actionbar.is-hidden{transform:translateY(110%)}
-  body{padding-bottom:76px}
   .front{grid-template-columns:1fr}
   .chiefs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
   .chief__line{font-size:14px;line-height:1.7}
@@ -427,7 +421,6 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
     <div class="footer__legal">&copy; 2026 財金之夜　聯絡方式即將公布</div>
   </div>
 </footer>
-<nav class="actionbar" id="actionbar" aria-label="快速報名"><a class="btn js-form" href="https://docs.google.com/forms/d/16f8_urzZsIPsL9zUeT95-P2jCPlZPFzK6Krsvw3Zt3Q/viewform" target="_blank" rel="noopener">填表單報名<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></a></nav>
 <script type="module">
 const depts=[{"k":"stage","n":"場務","line":"場務部在之夜前通常不會有什麼工作，但是卻是之夜當天要順利進行最不可或缺的角色！\n之夜當天從搬器材、播舞台視覺到門控，現場的事都是場務在跑，音控燈控也要幫忙。最後還可以認識部長們（財金三帥）"},{"k":"art","n":"美宣","line":"美宣部負責撐起之夜整場活動的視覺設計，從一開始的主視覺、社群帳號經營、文案編撰、文宣品設計跟製作。\n還有整場之夜的舞台視覺和簡報，都由你們設計！\n今年之夜我們想透過更多元的舞台設計讓觀眾可以獲得更上一層樓的視覺饗宴，所以如果你對於舞台設計有興趣，或是平常穿梭於各大音樂祭/舞團表演之間，我們也歡迎你的加入！"},{"k":"film","n":"影像","line":"影像部負責從一開始的團照拍攝、協助宣傳片拍攝及剪輯、到最後之夜當天幫各位表演者拍攝。如果你平常喜歡幫大家出片，又或是想要挑戰在高 ISO、低曝光、舞台燈隨時直噴感光元件的環境裡，幫大家出片，都歡迎你的加入！"},{"k":"plan","n":"企劃","line":"如果你平常喜歡滑reels滑到凌晨、快要Final就會覺得手機特別好玩、平常幹話講不停。又或是你是人群中的開心果，喜歡表演。This is exactly the place for you!\n\n企劃部簡單來說做兩件事情：\n第一個是宣傳片的腳本撰寫跟拍攝。在這邊你可以把你平常看的各種Brain rot 爛片用在宣傳上，或是身歷其境成為各種爛片的主角！（想紅這邊請，夠強流量會爆）無論你是有經驗或是想嘗試，我們都歡迎你！\n第二個則是之夜當天的串劇，在這邊，你可以得到財金周星馳陳義臻的親自教導，從一開始串劇腳本的撰寫、串劇影片拍攝、再到之夜當天串劇的表演！這邊也完全可以運用到你們平常嚴肅學習的各種爛梗，融入劇本之後把你們的故事展現在之夜舞台上！"}];
 // the countdown in the hero's float card
