@@ -142,6 +142,8 @@ p{margin:0}
 .index a:hover{background:var(--ink);color:var(--paper)}
 .depts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px}
 .dept{padding:32px clamp(20px,3vw,44px) 40px;border-top:3px solid var(--ink)}
+/* two departments in a row share row lines (name, heads, text, photos, lists), so their columns line up */
+@supports (grid-template-rows:subgrid){.dept{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.dept > *{align-self:start}}
 .dept:nth-child(odd){border-right:1px solid var(--ink);padding-left:0}
 .dept:nth-child(even){padding-right:0}
 .dept h3{font-size:clamp(32px,3.4vw,48px)}
@@ -230,6 +232,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
   .front__lead{border-right:0;padding-right:0;border-bottom:1px solid var(--ink);padding-bottom:32px}
   .depts{grid-template-columns:1fr}
   .dept,.dept:nth-child(odd),.dept:nth-child(even){border-right:0;padding-left:0;padding-right:0}
+  .dept{display:block}
   .dept__cols{grid-template-columns:1fr}
   .quiz__opts{grid-template-columns:1fr}
   .btns .btn{flex:1 1 100%;justify-content:center}
@@ -390,6 +393,8 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
       <h2 id="stage-h"><span class="nb">去年的之夜，</span><span class="nb">長這樣。</span></h2>
       <p>2026 財金之夜 FlashIN。</p></div>
     <div class="gallery">
+        <figure class="gallery__item ht" data-fade><img src="assets/img/photo-g44.webp" srcset="assets/img/photo-g44-500.webp 500w, assets/img/photo-g44-960.webp 960w, assets/img/photo-g44.webp 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" alt="穿牛仔襯衫的舞者在舞台燈光下壓低身子跳舞" loading="lazy" decoding="async" width="1280" height="853"></figure>
+        <figure class="gallery__item ht" data-fade><img src="assets/img/photo-g45.webp" srcset="assets/img/photo-g45-500.webp 500w, assets/img/photo-g45-960.webp 960w, assets/img/photo-g45.webp 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" alt="舞者們在舞台上蹲低、比 YA 擺姿勢" loading="lazy" decoding="async" width="1280" height="853"></figure>
         <figure class="gallery__item ht" data-fade><img src="assets/img/photo-r10.webp" srcset="assets/img/photo-r10-500.webp 500w, assets/img/photo-r10-960.webp 960w, assets/img/photo-r10.webp 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" alt="樂團成員站在 FlashIN 布幕前比讚" loading="lazy" decoding="async" width="1280" height="853"></figure>
         <figure class="gallery__item ht" data-fade><img src="assets/img/photo-r9.webp" srcset="assets/img/photo-r9-500.webp 500w, assets/img/photo-r9-960.webp 960w, assets/img/photo-r9.webp 853w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" alt="四個人在後台的粉紅色燈光下比 YA" loading="lazy" decoding="async" width="853" height="1280"></figure>
         <figure class="gallery__item ht" data-fade><img src="assets/img/photo-r2.webp" srcset="assets/img/photo-r2-500.webp 500w, assets/img/photo-r2-960.webp 960w, assets/img/photo-r2.webp 1280w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" alt="一整排穿紅色 T 恤的工人坐在舞台邊緣，對著鏡頭揮手" loading="lazy" decoding="async" width="1280" height="853"></figure>
