@@ -1,6 +1,8 @@
 {
   "name": "finception",
+  "main": "./src/worker.js",
   "compatibility_date": "2025-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [{ "binding": "VOTES", "id": "5806c12e68ed4bbb8836f52256c0839d" }],
   "workers_dev": true
 }
