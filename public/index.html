@@ -274,6 +274,7 @@ html.fx-fade [data-fade].is-in{opacity:1;transform:none}
 .quiz__count{font-size:14px;letter-spacing:.15em;font-weight:700;color:var(--muted)}
 .quiz__q{font-size:clamp(24px,2.6vw,34px);margin:8px 0 20px}
 .quiz__opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz__opts:not(.quiz__opts--names) li:last-child:nth-child(odd){grid-column:1/-1}
 /* the names question: sixteen short answers, four to a row */
 .quiz__opts.quiz__opts--names{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .quiz .quiz__opt{width:100%;min-height:58px;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 18px;color:var(--ink);font-family:var(--font);font-size:17px;cursor:pointer;
@@ -620,11 +621,11 @@ tick();setInterval(tick,1000);
 // the quiz: five questions, one at a time
 const qs=[
   {q:'你最喜歡哪一位幹部的自我介紹？',names:1,o:[['吳藹倫','chief'],['陳佳怡','chief'],['黃張傑','chief'],['許藝薰','chief'],['劉品辰','stage'],['陳奎佑','stage'],['張嘉晏','stage'],['陳品璇','art'],['王芷嫻','art'],['吳妍箴','art'],['魏瑞萱','film'],['陳芝新','film'],['陳冠霖','plan'],['嚴佩榆','plan'],['陳義臻','plan'],['王品心','plan'],['林思妤','pr'],['陳晶均','pr'],['吳玟諾','pr']]},
-  {q:'週末空下來，你最可能在做什麼？',o:[['滑 Reels 滑到停不下來，還會轉給朋友','plan'],['逛展、收藏好看的設計','art'],['帶相機出門到處拍','film'],['幫朋友張羅活動、跑腿打點','stage']]},
-  {q:'分組報告時，你通常負責什麼？',o:[['想梗、上台報告','plan'],['做簡報的版面','art'],['剪報告用的影片','film'],['確認設備、播簡報、控時間','stage']]},
-  {q:'哪一刻最讓你有成就感？',o:[['大家被你寫的橋段笑翻','plan'],['你的設計出現在整個舞台上','art'],['拍到一張很滿意的照片','film'],['整場活動順順跑完、零失誤','stage']]},
-  {q:'朋友最常怎麼形容你？',o:[['開心果（🍬）','plan'],['很有品味','art'],['出片','film'],['超可靠，臨危不亂','stage']]},
-  {q:'想做啥',o:[['寫腳本、想梗、上台耍憨','plan'],['設計主視覺、文宣品、管理社群帳號','art'],['拍照、拍片、剪片','film'],['舞台、音控、燈控','stage']]},
+  {q:'週末空下來，你最可能在做什麼？',o:[['滑 Reels 滑到停不下來，還會轉給朋友','plan'],['逛展、收藏好看的設計','art'],['帶相機出門到處拍','film'],['幫朋友張羅活動、跑腿打點','stage'],['到處找新開的店吃，還會跟老闆聊起來','pr']]},
+  {q:'分組報告時，你通常負責什麼？',o:[['想梗、上台報告','plan'],['做簡報的版面','art'],['剪報告用的影片','film'],['確認設備、播簡報、控時間','stage'],['聯絡老師、跟其他組喬時間','pr']]},
+  {q:'哪一刻最讓你有成就感？',o:[['大家被你寫的橋段笑翻','plan'],['你的設計出現在整個舞台上','art'],['拍到一張很滿意的照片','film'],['整場活動順順跑完、零失誤','stage'],['談成一筆贊助，看觀眾抽中大獎','pr']]},
+  {q:'朋友最常怎麼形容你？',o:[['開心果（🍬）','plan'],['很有品味','art'],['出片','film'],['超可靠，臨危不亂','stage'],['很好聊，跟誰都聊得起來','pr']]},
+  {q:'想做啥',o:[['寫腳本、想梗、上台耍憨','plan'],['設計主視覺、文宣品、管理社群帳號','art'],['拍照、拍片、剪片','film'],['舞台、音控、燈控','stage'],['找廠商、寫合作邀請信、談贊助','pr']]},
 ];
 const qz=document.getElementById('qz');let qi=0,sc={};
 function render(){
